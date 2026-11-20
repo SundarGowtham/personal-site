@@ -33,6 +33,8 @@ Build command `npm run build`, output directory `dist`, environment variable `NO
 | figures | `src/figures/`, registered by name in `src/figures/registry.ts` |
 | colors, type | `src/styles/tokens.css`; layout in `base.css`, layers in `layers.css`, figure chrome in `figures.css` |
 | mode switch, shortcuts (1 2 3, M, T, L, D, ?), theme | `src/scripts/modes.ts` |
+| minimap (left edge; flat along the top on phones) | `src/scripts/minimap.ts`, `src/styles/minimap.css` |
+| paragraph links, highlight on arrival, address bar follows you, resume, [ ] keys | `src/scripts/anchors.ts` |
 | floating dock (modes and theme) | `src/components/Dock.astro`, `src/styles/dock.css` |
 | progress bar, contents rail, scroll spy, exact anchor landing | `src/scripts/chrome.ts` |
 | old per-page URLs | `public/_redirects` (301 to `/mira/#<chapter>`) |

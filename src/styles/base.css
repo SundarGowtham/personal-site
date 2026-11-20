@@ -38,21 +38,16 @@ img, svg, canvas { max-width: 100%; }
 .icon-btn { font: 500 13px/1 var(--sans); color: var(--dim); background: none; border: 0; padding: 8px 10px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s, background-color 0.2s; }
 .icon-btn:hover { color: var(--ink); background: var(--bg-2); }
 .icon-btn svg { width: 17px; height: 17px; }
-#toc-btn { display: none; }
 
-/* the reading-mode switch: three words and a sliding underline */
 
 /* ---------- layout ---------- */
 .layout { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
 .article { min-width: 0; }
-@media (min-width: 1200px) {
-  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; }
-}
 
 /* the text column, with room for wide figures */
 .prose > *, .hero > *, .chapter-head > * { max-width: var(--measure); margin-left: auto; margin-right: auto; }
 
-/* ---------- contents rail ---------- */
+/* ---------- contents drawer ---------- */
 .toc { font: 400 13.5px/1.45 var(--sans); }
 .toc nav { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; padding: 32px 4px 32px 0; scrollbar-width: thin; }
 .toc-title { font-weight: 600; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
@@ -62,10 +57,10 @@ img, svg, canvas { max-width: 100%; }
 .toc a .n { color: var(--faint); font-variant-numeric: tabular-nums; min-width: 26px; }
 .toc a:hover { color: var(--ink); }
 .toc a.active { color: var(--ink); border-left-color: var(--ink); }
-@media (max-width: 1199px) {
-  #toc-btn { display: inline-flex; }
-  .toc { position: fixed; inset: 56px 0 0 auto; width: min(340px, 88vw); z-index: 29; background: var(--bg); border-left: 1px solid var(--line); box-shadow: -24px 0 48px -32px rgba(0, 0, 0, 0.25); transform: translateX(105%); transition: transform 0.45s var(--ease); }
-  .toc.open { transform: none; }
+/* the full contents list is a drawer at every width; the minimap does the wayfinding */
+@media all {
+  .toc { position: fixed; inset: 56px auto 0 0; width: min(340px, 88vw); z-index: 45; background: var(--bg); border-right: 1px solid var(--line); transform: translateX(-105%); visibility: hidden; transition: transform 0.45s var(--ease), visibility 0s 0.45s; }
+  .toc.open { transform: none; visibility: visible; box-shadow: 24px 0 48px -32px rgba(0, 0, 0, 0.25); transition: transform 0.45s var(--ease); }
   .toc nav { position: static; max-height: calc(100vh - 56px); padding: 24px 24px 48px; }
 }
 
