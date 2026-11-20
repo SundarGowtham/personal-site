@@ -1,0 +1,34 @@
+---
+// The floating dock: reading mode (1, 2, 3) and theme, always within reach.
+// On wide screens it rides the right edge, vertically centered; on phones it sits at the bottom.
+// The sliding pill and the sun/moon are driven by html[data-mode] and html[data-theme] alone (CSS),
+// so the dock is correct before any script runs.
+interface Props { modes?: boolean }
+const { modes = true } = Astro.props;
+const MODES = [
+  { id: 'paper', n: 1, label: 'Paper', hint: 'The terse result' },
+  { id: 'balanced', n: 2, label: 'Balanced', hint: 'Adds intuition' },
+  { id: 'learner', n: 3, label: 'Learner', hint: 'Everything, from zero' },
+];
+---
+<nav class="dock" aria-label="Reading controls" data-has-modes={modes ? '' : undefined}>
+  {modes && (
+    <div class="dock-modes" role="group" aria-label="Reading mode">
+      <span class="dock-pill" aria-hidden="true"></span>
+      {MODES.map((m) => (
+        <button type="button" class="dock-btn" data-mode-btn={m.id} aria-pressed={m.id === 'paper' ? 'true' : 'false'} title={`${m.label}: ${m.hint.toLowerCase()} (${m.n})`}>
+          <span class="dock-n" aria-hidden="true">{m.n}</span>
+          <span class="dock-label">{m.label}</span>
+        </button>
+      ))}
+    </div>
+  )}
+  {modes && <span class="dock-sep" aria-hidden="true"></span>}
+  <button type="button" class="dock-btn dock-theme" id="theme-btn" aria-pressed="false" title="Light or dark (T, L, D)">
+    <span class="dock-n" aria-hidden="true">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><g class="rays"><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5" /></g></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M19.6 14.6A8 8 0 0 1 9.4 4.4a8 8 0 1 0 10.2 10.2Z" /></svg>
+    </span>
+    <span class="dock-label" id="theme-label">Dark</span>
+  </button>
+</nav>

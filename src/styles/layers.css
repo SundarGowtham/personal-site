@@ -1,0 +1,65 @@
+/* Layers read as one continuous text. No boxes: a layer is marked by a hairline and,
+   in Balanced and Learner, a small label in the left margin (inline on narrow screens). */
+
+.layer { position: relative; }
+.layer > .layer-tag { display: none; }
+
+/* which layers each mode shows (the mapping itself lives in src/lib/layers.mjs, as the m-* classes) */
+html[data-mode="paper"] .layer:not(.m-paper):not(.revealed),
+html[data-mode="balanced"] .layer:not(.m-balanced):not(.revealed),
+html[data-mode="learner"] .layer:not(.m-learner):not(.revealed) { display: none; }
+
+/* labels: Balanced and Learner only */
+html:not([data-mode="paper"]) .layer > .layer-tag,
+.layer.revealed > .layer-tag,
+.layer.fam-pending > .layer-tag {
+  display: block;
+  font: 600 10.5px/1.3 var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 6px;
+}
+@media (min-width: 1000px) {
+  html:not([data-mode="paper"]) .layer > .layer-tag,
+  .layer.revealed > .layer-tag,
+  .layer.fam-pending > .layer-tag {
+    position: absolute;
+    right: calc(100% + 28px);
+    top: 0.42em;
+    width: 150px;
+    text-align: right;
+    margin: 0;
+  }
+  .fam-figure > .layer-tag { display: none !important; }
+}
+
+.layer { margin-top: 0; margin-bottom: 1.05em; }
+.layer > p:last-child, .layer > ul:last-child, .layer > ol:last-child, .layer > table:last-child { margin-bottom: 0; }
+.layer + .layer { margin-top: 1.3em; }
+
+/* plain-language layers: a warm hairline and a slightly softer voice */
+.fam-eli5:not(figure) { padding-left: 20px; box-shadow: inset 2px 0 0 var(--gold-soft); color: var(--ink-2); }
+.fam-eli5 > .layer-tag { color: var(--gold) !important; }
+
+/* intuition, chain, other: plain text, a quiet label */
+.fam-plain { color: var(--ink); }
+
+/* our hypothesis: set off like a theorem statement */
+.l-claim { font-style: italic; padding-left: 20px; box-shadow: inset 2px 0 0 var(--ink); }
+.l-claim > .layer-tag { font-style: normal; }
+
+/* the pre-registration verdict and results: normal text, with a label */
+.l-prereg strong { font-weight: 600; }
+
+/* not final yet: a dashed amber rule and a label in every mode */
+.fam-pending { padding: 2px 0 2px 20px; background-image: linear-gradient(var(--amber) 55%, transparent 0); background-size: 2px 8px; background-repeat: repeat-y; background-position: left top; color: var(--ink-2); }
+.fam-pending > .layer-tag { color: var(--amber) !important; }
+
+/* a layer shown only because a link pointed at it */
+.layer.revealed { animation: reveal 2.4s var(--ease) 1; }
+@keyframes reveal { 0% { background-color: var(--sel); } 100% { background-color: transparent; } }
+
+/* idea headings */
+.prose h3.idea { scroll-margin-top: 80px; }
+.prose > .empty-in-mode { display: none; }

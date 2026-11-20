@@ -1,0 +1,14 @@
+/* Print: Paper mode, light colors, no chrome. */
+@media print {
+  html, html[data-theme] { --bg: #fff; --bg-2: #f4f4f4; --ink: #111; --ink-2: #222; --dim: #555; --faint: #777; --line: #ccc; --line-2: #999; --link: #111; color-scheme: light; }
+  body { background: #fff; font-size: 11pt; }
+  .topbar, .progress, .toc, .site-foot .keys, #toast, dialog, .skip, .fig-controls, .readout { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .layer:not(.m-paper) { display: none !important; }
+  .layer.m-paper { display: block !important; }
+  html .layer > .layer-tag { display: none !important; }
+  .fam-pending > .layer-tag { display: block !important; position: static !important; width: auto !important; text-align: left !important; }
+  figure.fig, .chapter-head { break-inside: avoid; }
+  .chapter-head h2 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

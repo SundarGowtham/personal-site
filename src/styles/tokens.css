@@ -1,0 +1,71 @@
+/* Colors and type. Figures read these at draw time, so they follow the theme. */
+:root {
+  --serif: "Source Serif 4 Variable", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --measure: 680px;   /* the text column */
+  --wide: 980px;      /* figures that break out of it */
+  --gutter: 200px;    /* the margin where layer labels sit on wide screens */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html, html[data-theme="light"] {
+  --bg: #fcfbf8;
+  --bg-2: #f5f3ee;
+  --ink: #1c1b19;
+  --ink-2: #44423e;
+  --dim: #6f6c66;
+  --faint: #a29e96;
+  --line: #e7e3db;
+  --line-2: #d3cec3;
+  --link: #24508f;
+  --sel: rgba(36, 80, 143, 0.14);
+
+  /* meaning-carrying colors, used the same way in text and figures */
+  --rl: #cc4b2c;      /* RL, the tilt */
+  --sft: #2563a8;     /* SFT, the mixture */
+  --carb: #6a50c4;    /* lithium from a carbonate */
+  --bare: #0f8466;    /* lithium from a bare oxide */
+  --oth: #8b8f97;     /* other */
+  --rp: #b98100;      /* the rule-picked recipe */
+  --good: #2f7d4f;
+  --bad: #b83232;
+
+  --gold: #a8741a;    /* plain-language layers */
+  --gold-soft: rgba(168, 116, 26, 0.38);
+  --violet: #5443b5;  /* precise layers */
+  --amber: #b4690e;   /* pending */
+  --fig-bg: #fcfbf8;
+  --fig-ink: #1c1b19;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #171615;
+  --bg-2: #1e1d1b;
+  --ink: #ece8e0;
+  --ink-2: #cdc8be;
+  --dim: #9c978d;
+  --faint: #6f6b64;
+  --line: #2c2a27;
+  --line-2: #3b3934;
+  --link: #8fb3ea;
+  --sel: rgba(143, 179, 234, 0.2);
+  --rl: #f07a5a;
+  --sft: #6aa3e8;
+  --carb: #a593f0;
+  --bare: #3cc39b;
+  --oth: #9aa0a8;
+  --rp: #e2b34a;
+  --good: #6cc48f;
+  --bad: #f07a7a;
+  --gold: #dcab5c;
+  --gold-soft: rgba(220, 171, 92, 0.4);
+  --violet: #ab9cf2;
+  --amber: #e5a04a;
+  --fig-bg: #171615;
+  --fig-ink: #ece8e0;
+  color-scheme: dark;
+}

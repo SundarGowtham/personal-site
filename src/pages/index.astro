@@ -1,0 +1,22 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+// Home page text lives in src/content/home.md so it can be edited without touching this file.
+import { Content } from '../content/home.md';
+const mira = await getEntry('mira', 'index');
+---
+<Base title="Gowtham Sundar" description="Gowtham Sundar: research on RL, SFT and verifiers for scientific domains." modes={false}>
+  <div class="home">
+    <article class="prose"><Content /></article>
+    <a class="feature" href="/mira/">
+      <span class="kicker">Current project</span>
+      <span class="feature-title">MIRA · {mira?.data.title}</span>
+      <span class="feature-dek">{mira?.data.summary}</span>
+      <span class="feature-go">Read the notes <span aria-hidden="true">→</span></span>
+    </a>
+    <figure class="fig" data-fig="flows">
+      <div class="fig-stage" role="img" aria-label="Two flows on the sphere of spreads over three choices"></div>
+      <figcaption>Spreads over three ways to supply lithium, on the Fisher sphere. RL (red) tilts toward the judge's favorite and cannot leave an edge; SFT (blue) runs straight to its data. Illustrative. Drag to turn.</figcaption>
+    </figure>
+  </div>
+</Base>

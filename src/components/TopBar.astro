@@ -1,0 +1,23 @@
+---
+interface Props { contents?: boolean }
+const { contents = false } = Astro.props;
+---
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand dim" href="/">Gowtham Sundar</a>
+    <span class="brand-sep" aria-hidden="true">/</span>
+    <a class="brand" href="/mira/">MIRA</a>
+    <div class="bar-right">
+      {contents && (
+        <button type="button" class="icon-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+          <span class="label">Contents</span>
+        </button>
+      )}
+      <button type="button" class="icon-btn" id="keys-btn" aria-haspopup="dialog" title="Keyboard shortcuts (?)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M5.5 8h1M9.5 8h1M13.5 8h1M6.5 12h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+        <span class="vh">Keyboard shortcuts</span>
+      </button>
+    </div>
+  </div>
+</header>

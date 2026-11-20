@@ -1,0 +1,194 @@
+# Numbers the site may print, keyed by finding. Prose cites them as :f[<id>.<field>].
+#
+# status: final       unaffected by the 1,024-token SFT bug (docs/phases/PHASE20_FINDINGS_AUDIT.md in the MIRA repo)
+# status: old-models  describes the pre-Phase 20 models; the sentence that uses it must say so
+#
+# Nothing that says what SFT does, and no SFT-against-RL comparison, belongs here until
+# docs/phases/PHASE20_RESULTS.md reports. When it does, add a "p20-*" entry per registered prediction.
+
+"4":
+  status: old-models
+  source: "CLAUDE.md finding 4: pass@k, 200 targets, k = 16, 2026-08-23. SFT here is the truncated Corpus SFT; GDPO-300 started from it."
+  values:
+    sft: "0.870"
+    gdpo: "0.880"
+    diff: "+1.0 point"
+    bar: "5 points"
+    ties: "188 of 200"
+    decisive: "7 against 5"
+    gap_k1: "+2.4 points"
+    gap_k16: "+1.0 point"
+    mcnemar_p: "0.77"
+
+"8":
+  status: final
+  source: "CLAUDE.md finding 8 (gradeability flap; a validator property)"
+  values:
+    flap: "up to 60%"
+
+"17":
+  status: final
+  source: "CLAUDE.md finding 17; run_debug_and_analysis/verify_ref_model_identity.py"
+  values:
+    ref_vs_base: "0.000000"
+    ref_vs_sft: "10.05"
+
+"19":
+  status: final
+  source: "CLAUDE.md finding 19 (ranker v2 external gate on ASTRAL, 2026-09-06)"
+  values:
+    agreement: "21/35"
+    agreement_pct: "60.0%"
+    bar: "24/35"
+    spearman: "0.133"
+    ungradeable: "3 of 8"
+
+"astral":
+  status: final
+  source: "docs/presentation/PRESENTATION_RESULTS.md, Step 1: unmodified validator.py on the 70 published ASTRAL routes (no model samples)"
+  values:
+    agreement: "17/34"
+    agreement_pct: "50.0%"
+    spearman: "0.228"
+    p: "0.058"
+    routes: "70"
+
+"23":
+  status: final
+  source: "CLAUDE.md finding 23 (Phase 13 comparator gate, 2026-09-19)"
+  values:
+    npref: "35/35"
+    base_rate: "20/35"
+    base_rate_pct: "57.1%"
+    mad_scale: "2.085e-5"
+    inflation: "about 50,000 times"
+
+"27":
+  status: final
+  source: "CLAUDE.md finding 27; docs/phases/PHASE15_ARROWS_RESULTS.md"
+  values:
+    pairs: "4,870"
+    ybco_n: "1,915"
+    validator: "0.616"
+    rule: "0.583"
+    validator_diff: "+0.033"
+    validator_ci: "[−0.043, +0.112]"
+    comparator: "0.474"
+    comparator_diff: "−0.109"
+    comparator_ci: "[−0.226, +0.007]"
+    rule_vs_chance: "+0.083"
+    rule_vs_chance_ci: "[+0.010, +0.154]"
+    gate_agree: "0.445"
+    gate_n: "943"
+    channel_agree: "0.513"
+    channel_n: "704"
+    thermo_alone: "71.1%"
+    thermo_redundant: "88%"
+    thermo_held: "0.522"
+    thermo_held_ci: "[0.495, 0.557]"
+    ba_diff: "+5.31 wt%"
+    ba_ci: "[−3.36, +14.60]"
+    ba_groups: "10"
+    secondary_n: "67 to 77"
+
+"29":
+  status: final
+  source: "CLAUDE.md finding 29; docs/phases/PHASE15_ARROWS_RESULTS.md"
+  values:
+    y_share: "16/47"
+    y_share_pct: "34%"
+    y_900: "66.2% (n = 16)"
+    other_900: "62.1% (n = 31)"
+    other_formulas: "29"
+
+# Judge-only results on robot-lab data. They use no trained model, so the SFT bug cannot touch them.
+# The audit marks Phase 17's information bound U (finding 34's row) and classifies only S1–S7, 18A and 18E
+# among Phase 18 results, so 18B, 18D and 18H are unaffected. Best-of-n draws robot-lab recipes, not model samples.
+
+"rf":
+  status: final
+  source: "results/phase17/rf_information_bound.json (Phase 17 R-f, YBCO primary, 1,915 pairs, 10,000 bootstraps, 2,000-permutation null)"
+  values:
+    rule_bits: "0.079"
+    rule_ci: "[0.019, 0.189]"
+    checker_bits: "0.025"
+    checker_ci: "[0.006, 0.085]"
+    ranker_bits: "0.008"
+    ranker_ci: "[0.003, 0.055]"
+    comparator_bits: "0.013"
+    comparator_ci: "[0.001, 0.067]"
+    tie_n: "1,112"
+    tie_checker: "0.584"
+    tie_checker_ci: "[0.517, 0.648]"
+    tie_checker10: "0.532"
+    tie_checker10_ci: "[0.463, 0.596]"
+    tie_ranker: "0.523"
+    tie_ranker_ci: "[0.444, 0.601]"
+    tie_comparator: "0.462"
+    tie_comparator_ci: "[0.361, 0.565]"
+
+"bestofn":
+  status: final
+  source: "results/phase17/rg_all_temp_pooled_fixed.json (Phase 17 R-g; best-of-16 minus best-of-1, measured yield points, ARROWS³ YBCO, LTOPO, NTMO)"
+  values:
+    checker: "−0.1"
+    checker_ci: "[−5.1, +4.3]"
+    ranker: "+11.3"
+    ranker_ci: "[+1.9, +20.6]"
+    comparator: "+2.7"
+    comparator_ci: "[−5.7, +13.9]"
+
+"18h":
+  status: final
+  source: "results/phase18/conformal.json (YBCO primary, 1,915 pairs, 100 recipe-grouped splits)"
+  values:
+    checker: "9%"
+    ranker: "30%"
+    comparator: "0%"
+
+"18b":
+  status: final
+  source: "results/phase18/curl_vs_lab.json (ARROWS³ YBCO graph: 29 recipes, 247 edges with a lab verdict)"
+  values:
+    loop_share: "0.9%"
+    wrong: "48%"
+    auc: "0.48"
+    auc_ci: "[0.31, 0.62]"
+    perm_p: "0.67"
+
+"18d":
+  status: final
+  source: "results/phase18/audit_representation.json (200 routes, tolerance 10⁻³)"
+  values:
+    kelvin_checker: "10 of 200"
+    kelvin_ranker: "190 of 200"
+    kelvin_comparator: "190 of 190"
+    order_comparator: "154 of 190"
+
+"lee":
+  status: final
+  source: "Lee et al. 2025 via results/external/lee2025_precursor_usage.json: Li, Na and K source choices across 80,806 records"
+  values:
+    carbonate: "60.0%"
+    oxide: "2.46%"
+    choices: "13,849"
+    ratio: "24 times"
+
+"astral-data":
+  status: final
+  source: "results/astral_validation_set.json (ASTRAL's own measurements; best temperature per recipe)"
+  values:
+    bal_textbook: "32%"
+    bal_rule: "77%"
+    rule_purer: "20 of 35"
+
+"gate-r":
+  status: final
+  source: "docs/phases/PHASE20_RESULTS.md, Gate R (corrected Phase 20 SFT models)"
+  values:
+    rssft_diff: "+0.10%"
+    e3_diff: "−0.44%"
+    e3c_diff: "+0.04%"
+    rssft_parse: "100%"
+    e3_parse: "98.4%"
+    e3c_parse: "100%"

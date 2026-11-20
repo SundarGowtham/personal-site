@@ -1,0 +1,81 @@
+---
+// The whole MIRA site is one article. Each markdown file in src/content/mira is one chapter,
+// rendered here in `order`, grouped by `part`. Text lives in the markdown; this file only arranges it.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const entries = (await getCollection('mira')).sort((a, b) => a.data.order - b.data.order);
+const idOf = (e: (typeof entries)[number]) => (e.id === 'index' ? 'overview' : e.id.split('/').pop()!);
+const chapters = await Promise.all(entries.map(async (e) => ({ e, id: idOf(e), Content: (await render(e)).Content })));
+const overview = chapters.find((c) => c.id === 'overview')!;
+
+type Part = { name: string; slug: string; label: string; items: typeof chapters };
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const parts: Part[] = [];
+for (const c of chapters) {
+  if (c.id === 'overview') continue;
+  const last = parts[parts.length - 1];
+  if (last && last.name === c.e.data.part) last.items.push(c);
+  else parts.push({ name: c.e.data.part, slug: 'part-' + c.e.data.part.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''), label: '', items: [c] });
+}
+let n = 0;
+for (const p of parts) p.label = p.name === 'Reference' ? 'Appendix' : `Part ${ROMAN[n++]}`;
+const num = (pi: number, ci: number) => (parts[pi].name === 'Reference' ? `A.${ci + 1}` : `${pi + 1}.${ci + 1}`);
+const updated = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base title="MIRA · Reweighted, or invented?" description={overview.e.data.summary} contents={true}>
+  <div class="layout">
+    <aside class="toc" id="toc">
+      <nav aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#overview"><span class="n">0</span>Overview</a></li>
+          {parts.map((p, pi) => (
+            <li>
+              <p class="toc-part">{p.name}</p>
+              <ol>
+                {p.items.map((c, ci) => (
+                  <li><a href={`#${c.id}`}><span class="n">{num(pi, ci)}</span>{c.e.data.title}</a></li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="article">
+      <section class="chapter" id="overview">
+        <header class="hero">
+          <p class="kicker">MIRA · research notes</p>
+          <h1>{overview.e.data.title}</h1>
+          <p class="dek">{overview.e.data.summary}</p>
+          <div class="byline">
+            <div><b>Gowtham Sundar</b>Author</div>
+            <div><b>Qwen3-8B · GDPO · QLoRA</b>Model and training</div>
+            <div><b>{updated}</b>Updated; the SFT results wait on Phase 20</div>
+          </div>
+        </header>
+        <div class="prose"><overview.Content /></div>
+      </section>
+
+      {parts.map((p, pi) => (
+        <div class="part" id={p.slug}>
+          <header class="part-head">
+            <p class="part-label">{p.label}</p>
+            <p class="part-title">{p.name}</p>
+          </header>
+          {p.items.map((c, ci) => (
+            <section class="chapter" id={c.id} data-status={c.e.data.status}>
+              <header class="chapter-head">
+                <h2><span class="n">{num(pi, ci)}</span>{c.e.data.title}</h2>
+                <p class="chapter-dek">{c.e.data.summary}</p>
+              </header>
+              <div class="prose"><c.Content /></div>
+            </section>
+          ))}
+        </div>
+      ))}
+    </article>
+  </div>
+</Base>
