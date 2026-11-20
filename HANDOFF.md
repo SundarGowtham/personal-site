@@ -32,7 +32,8 @@ Build command `npm run build`, output directory `dist`, environment variable `NO
 | references | `src/data/refs.bib`, cited as `:cite[amari2016]` |
 | figures | `src/figures/`, registered by name in `src/figures/registry.ts` |
 | colors, type | `src/styles/tokens.css`; layout in `base.css`, layers in `layers.css`, figure chrome in `figures.css` |
-| mode switch, shortcuts, theme | `src/scripts/modes.ts` |
+| mode switch, shortcuts (1 2 3, M, T, L, D, ?), theme | `src/scripts/modes.ts` |
+| floating dock (modes and theme) | `src/components/Dock.astro`, `src/styles/dock.css` |
 | progress bar, contents rail, scroll spy, exact anchor landing | `src/scripts/chrome.ts` |
 | old per-page URLs | `public/_redirects` (301 to `/mira/#<chapter>`) |
 | figure mounting | `src/scripts/figures-mount.ts` |
@@ -68,6 +69,7 @@ American spelling; "RL" and "SFT", never "practice" or "imitation"; no "field"; 
   - judge-only results on robot-lab data: Phase 17's information bound (R-f) and best-of-n (R-g), and Phases 18B, 18D, 18H. `PHASE20_FINDINGS_AUDIT.md` marks the information bound U and classifies only S1–S7, 18A and 18E among Phase 18 results, so these use no affected model. Confirm you agree;
   - Phase 20's Gate R numbers for the corrected SFT models;
   - finding 4, labeled "old models" wherever it appears.
+- **Floating dock.** Reading modes and theme live in a small glass dock on the right edge (bottom on phones). Its pill and sun/moon are driven by `html[data-mode]` and `html[data-theme]` in CSS, with a `linear()` spring; the theme cross-fades with a view transition where supported. Research behind this and the next steps: `claude/SITE_DESIGN_RESEARCH.md` in the claude.ai project.
 - **One page, light by default.** The site is one article with a contents rail (a drawer under 1200 px), a reading-progress hairline and scroll spy. Light theme unless the reader picks dark (T); the system setting is not followed. Type is Source Serif 4 (text) and Inter (interface), both variable and self-hosted, the two text faces preloaded.
 - **Figures rewritten from scratch** (19 figures from 13 modules and four shared helpers, 67 KB of minified JS for the whole site, each figure loaded only when first on screen): SVG at true pixel size or high-DPI canvas, eased tweens and requestAnimationFrame loops that stop off screen, no three.js. The slide-deck and Amari ports were removed. Figures that only re-drew a slide (checker maps, ranker trade-off, rank cube, five properties, and similar) were dropped rather than ported; the prose around them stands on its own.
 - **Figure data.** Base's BaLiBO₃ spread (231 answers) is real. Best-of-n is generated from `results/phase17/rg_goodhart_curve.json` in the MIRA repo. Agreement and information numbers match `findings.yaml`. Scores, data spreads and judges in the teaching figures (tilt, mixture, flows, triangle, valid, cover, orbits, gdpo) are illustrative, and the captions say so.
