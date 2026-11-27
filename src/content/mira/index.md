@@ -1,21 +1,27 @@
 ---
-title: "Reweighted, or invented?"
+title: "Innovation, or Reweighting?"
 part: Overview
 order: 0
-summary: "Qwen3-8B writes solid-state synthesis recipes and physics-based judges grade them. Can RL make the model write a recipe it has never written, or only reweight the ones it already writes? And do the judges know anything about the lab?"
+summary: "Can RLVR craft novel & superior chemical synthesis recipes? If language models are trained with physics informed verifiers, can they be pushed to go above and beyond the base model in finding novel breakthroughs in chemistry, or do they just reweight well established, existing synthesis? If it does innovate, then what type of Reward Design gets it there? Does the reward measure the science?"
 status: waits-on-phase20
 kind: overview
 ---
 
-## Why recipes {#why}
+## Prediction is Easy. Making is Hard {#why}
 
-One AI model predicted 380,000 new crystals to be stable :cite[merchant2023gnome]. An autonomous robot lab, trying 58 of them over 17 days, reported making 41 :cite[szymanski2023alab], a count later critiques dispute. The gap between predicting a material and making it is the recipe: which powders, how hot, in what gas. Better batteries, solar cells and catalysts wait on recipes nobody has written yet. So the question is not whether a model can write a recipe. It is whether training can make it find one it has never seen.
+In the past few years, AI models have been able to very rapidly predict theoretically possible chemical compounds that we have not invented yet. The GNoME model from Google DeepMind predicted 380,000 new crystals to be stable :cite[merchant2023gnome]. 
+
+On the contrary, An autonomous robot lab called A-Lab developed at Berkeley, reportedly attempted making 58 of them, and only achieved making 41 over 17 days :cite[szymanski2023alab]. 
+
+Clearly, recipe creation is the critical bottleneck. A synthesis (recipe) has many crucial considerations such as: which initial powders, how hot, in what gas, therodynamic stability etc. GNoME's predictions indeed enable humanity to create better batteries, solar cells, catalysts, and many more futuristic materials; however, the question is not whether a model can write a recipe. It is whether training can make it find one an AI model has never seen.
 
 ::fig{name="flows" layer="figure" caption="Spreads over three ways to supply lithium, measured with the Fisher ruler. Under RL (red), a judge that likes bare oxides bends every path toward that corner, and paths that start on an edge stay on it. SFT (blue) runs straight to its data. Judge and data are illustrative. Drag to turn."}
 
-## The question {#question}
+## The first question {#question}
 
-Ask a language model how to make a material and it writes a recipe. Ask it again and it may write a different one. Ask many times and you get a spread of recipes. There are two common ways to fine-tune that spread. **SFT** trains the model on a fixed set of example recipes. **RL** lets the model write recipes, scores them with a judge, and pushes it toward the higher-scoring ones. Since RL produced reasoning models :cite[deepseek2025r1], one camp has found that RL only narrows what a model already does :cite[yue2025], and another that long RL expands it :cite[liu2025prorl]. Recipes are a clean place to test this: there are many valid answers, a robot lab grades them, and novelty is the whole point.
+Ask a language model how to make a material and it writes a recipe. Ask it again and it may write a different one. Ask many times and you get a spread of recipes. There are two common ways to fine-tune that spread. **SFT** trains the model on a fixed set of example recipes. **RL** lets the model write recipes, scores them with a verifier, and pushes it toward the higher-scoring ones. After the team at Deepseek used RLVR to produce reasoning models :cite[deepseek2025r1], there have been emerging debates on whether RL actually does produce real innovative solutions. One camp says that RL only narrows (reweights) existing behaviors of a model to be be more prominent :cite[yue2025], while another states that RL, if trained long enough, indeed does expand reasoning capability and behaviors that it didn't previously possess :cite[liu2025prorl]. 
+
+Chemical Synthesis is a clean place to test this: there are many valid answers, an independent robot lab dataset grades them, and novelty is the whole point.
 
 1. Which kind of fine-tuning can put a recipe into the spread that the model never wrote before, and which can only reweight the recipes already there?
 2. Do the judges we use as rewards know which recipe works better in a real lab?
