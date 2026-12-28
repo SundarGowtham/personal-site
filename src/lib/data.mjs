@@ -5,25 +5,29 @@ import { load as yamlLoad } from 'js-yaml';
 
 const root = path.resolve(process.cwd(), 'src/data');
 
-let findingsCache = null;
-export function findings() {
-  if (!findingsCache) findingsCache = yamlLoad(fs.readFileSync(path.join(root, 'findings.yaml'), 'utf8'));
-  return findingsCache;
+// The draft at /mira/dev/ also reads findings-dev.yaml and refs-dev.bib. The live paper never does.
+const findingsCache = {};
+export function findings(dev = false) {
+  if (!findingsCache[dev]) {
+    const read = (f) => yamlLoad(fs.readFileSync(path.join(root, f), 'utf8'));
+    findingsCache[dev] = dev ? { ...read('findings.yaml'), ...read('findings-dev.yaml') } : read('findings.yaml');
+  }
+  return findingsCache[dev];
 }
 
 // ":f[27.validator]" -> { text, entry }
-export function lookupFinding(key) {
+export function lookupFinding(key, dev = false) {
   const [id, ...rest] = key.trim().split('.');
-  const entry = findings()[id];
+  const entry = findings(dev)[id];
   const field = rest.join('.');
   if (!entry || !entry.values || !(field in entry.values)) return null;
   return { text: String(entry.values[field]), entry, id };
 }
 
-let refsCache = null;
-export function refs() {
-  if (refsCache) return refsCache;
-  const src = fs.readFileSync(path.join(root, 'refs.bib'), 'utf8');
+const refsCache = {};
+export function refs(dev = false) {
+  if (refsCache[dev]) return refsCache[dev];
+  const src = (dev ? ['refs.bib', 'refs-dev.bib'] : ['refs.bib']).map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
   const out = {};
   const re = /@(\w+)\s*\{\s*([^,\s]+)\s*,([\s\S]*?)\n\}/g;
   let m;
@@ -37,6 +41,6 @@ export function refs() {
     const many = (fields.author || '').includes(' and ');
     out[m[2]] = { key: m[2], type: m[1], ...fields, short: `${last}${many ? ' et al.' : ''} ${fields.year || ''}`.trim() };
   }
-  refsCache = out;
+  refsCache[dev] = out;
   return out;
 }

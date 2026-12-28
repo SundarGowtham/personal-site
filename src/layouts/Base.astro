@@ -16,8 +16,8 @@ import Dock from '../components/Dock.astro';
 import serifUrl from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
 import sansUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
-interface Props { title: string; description?: string; modes?: boolean; contents?: boolean }
-const { title, description = 'MIRA: what RL changes in a model that writes synthesis recipes, compared with SFT.', modes = true, contents = false } = Astro.props;
+interface Props { title: string; description?: string; modes?: boolean; contents?: boolean; noindex?: boolean }
+const { title, description = 'MIRA: what RL changes in a model that writes synthesis recipes, compared with SFT.', modes = true, contents = false, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" data-mode="paper" data-theme="light">
@@ -26,6 +26,7 @@ const { title, description = 'MIRA: what RL changes in a model that writes synth
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#fcfbf8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />

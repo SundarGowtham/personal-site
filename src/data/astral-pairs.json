@@ -1,0 +1,632 @@
+[
+ {
+  "target": "LiZnPO4",
+  "textbook": [
+   "Li2CO3",
+   "NH4H2PO4",
+   "ZnO"
+  ],
+  "robot": [
+   "LiPO3",
+   "ZnO"
+  ],
+  "textbookPurity": 0.76,
+  "robotPurity": 0.7,
+  "textbookT": 800,
+  "robotT": 800,
+  "written": 0,
+  "answers": 1018
+ },
+ {
+  "target": "LiMnPO4",
+  "textbook": [
+   "Li2CO3",
+   "NH4H2PO4",
+   "MnO"
+  ],
+  "robot": [
+   "LiPO3",
+   "MnO"
+  ],
+  "textbookPurity": 0.63,
+  "robotPurity": 0.59,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1011
+ },
+ {
+  "target": "Li2CuP2O7",
+  "textbook": [
+   "Li2CO3",
+   "NH4H2PO4",
+   "CuO"
+  ],
+  "robot": [
+   "LiPO3",
+   "CuO"
+  ],
+  "textbookPurity": 0.72,
+  "robotPurity": 0.78,
+  "textbookT": 800,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1024
+ },
+ {
+  "target": "LiMgPO4",
+  "textbook": [
+   "Li2CO3",
+   "NH4H2PO4",
+   "MgO"
+  ],
+  "robot": [
+   "LiPO3",
+   "MgO"
+  ],
+  "textbookPurity": 0.75,
+  "robotPurity": 0.7,
+  "textbookT": 900,
+  "robotT": 800,
+  "written": 0,
+  "answers": 1020
+ },
+ {
+  "target": "BaLiBO3",
+  "textbook": [
+   "Li2CO3",
+   "B2O3",
+   "BaO"
+  ],
+  "robot": [
+   "LiBO2",
+   "BaO"
+  ],
+  "textbookPurity": 0.32,
+  "robotPurity": 0.77,
+  "textbookT": 700,
+  "robotT": 800,
+  "written": 35,
+  "answers": 1013
+ },
+ {
+  "target": "SrLiBO3",
+  "textbook": [
+   "Li2CO3",
+   "B2O3",
+   "SrO"
+  ],
+  "robot": [
+   "LiBO2",
+   "SrO"
+  ],
+  "textbookPurity": 0.68,
+  "robotPurity": 0.7,
+  "textbookT": 700,
+  "robotT": 600,
+  "written": 6,
+  "answers": 1021
+ },
+ {
+  "target": "Li3Pr2(BO3)3",
+  "textbook": [
+   "Li2CO3",
+   "B2O3",
+   "Pr6O11"
+  ],
+  "robot": [
+   "LiBO2",
+   "Pr6O11"
+  ],
+  "textbookPurity": 0.13,
+  "robotPurity": 0.7,
+  "textbookT": 800,
+  "robotT": 600,
+  "written": 0,
+  "answers": 1014
+ },
+ {
+  "target": "LiGeBO4",
+  "textbook": [
+   "Li2CO3",
+   "B2O3",
+   "GeO2"
+  ],
+  "robot": [
+   "LiBO2",
+   "GeO2"
+  ],
+  "textbookPurity": 0.15,
+  "robotPurity": 0.63,
+  "textbookT": 800,
+  "robotT": 800,
+  "written": 59,
+  "answers": 1023
+ },
+ {
+  "target": "K3LiP2O7",
+  "textbook": [
+   "K2CO3",
+   "Li2CO3",
+   "NH4H2PO4"
+  ],
+  "robot": [
+   "LiPO3",
+   "K3PO4"
+  ],
+  "textbookPurity": 0.62,
+  "robotPurity": 0.66,
+  "textbookT": 800,
+  "robotT": 700,
+  "written": 56,
+  "answers": 1017
+ },
+ {
+  "target": "Li3Sc2(PO4)3",
+  "textbook": [
+   "Sc2O3",
+   "Li2CO3",
+   "NH4H2PO4"
+  ],
+  "robot": [
+   "Sc2O3",
+   "LiPO3"
+  ],
+  "textbookPurity": 0.28,
+  "robotPurity": 0.81,
+  "textbookT": 800,
+  "robotT": 900,
+  "written": 0,
+  "answers": 1018
+ },
+ {
+  "target": "Li3V2(PO4)3",
+  "textbook": [
+   "V2O3",
+   "Li2CO3",
+   "NH4H2PO4"
+  ],
+  "robot": [
+   "LiPO3",
+   "V2O3"
+  ],
+  "textbookPurity": 0.0,
+  "robotPurity": 0.07,
+  "textbookT": 900,
+  "robotT": 900,
+  "written": 0,
+  "answers": 1010
+ },
+ {
+  "target": "KLi(PO3)2",
+  "textbook": [
+   "K2CO3",
+   "Li2CO3",
+   "NH4H2PO4"
+  ],
+  "robot": [
+   "KPO3",
+   "LiPO3"
+  ],
+  "textbookPurity": 0.35,
+  "robotPurity": 0.38,
+  "textbookT": 800,
+  "robotT": 800,
+  "written": 13,
+  "answers": 1004
+ },
+ {
+  "target": "Li2TiSiO5",
+  "textbook": [
+   "SiO2",
+   "TiO2",
+   "Li2CO3"
+  ],
+  "robot": [
+   "SiO2",
+   "Li2TiO3"
+  ],
+  "textbookPurity": 0.75,
+  "robotPurity": 0.51,
+  "textbookT": 1000,
+  "robotT": 1000,
+  "written": 0,
+  "answers": 1024
+ },
+ {
+  "target": "LiNbGeO5",
+  "textbook": [
+   "GeO2",
+   "Li2CO3",
+   "Nb2O5"
+  ],
+  "robot": [
+   "GeO2",
+   "LiNbO3"
+  ],
+  "textbookPurity": 0.85,
+  "robotPurity": 0.78,
+  "textbookT": 1000,
+  "robotT": 1000,
+  "written": 3,
+  "answers": 1023
+ },
+ {
+  "target": "Li2TiGeO5",
+  "textbook": [
+   "GeO2",
+   "Li2CO3",
+   "TiO2"
+  ],
+  "robot": [
+   "GeO2",
+   "Li2TiO3"
+  ],
+  "textbookPurity": 0.75,
+  "robotPurity": 0.62,
+  "textbookT": 1000,
+  "robotT": 1000,
+  "written": 0,
+  "answers": 1024
+ },
+ {
+  "target": "Li3Fe2(PO4)3",
+  "textbook": [
+   "Li2CO3",
+   "NH4H2PO4",
+   "Fe2O3"
+  ],
+  "robot": [
+   "LiPO3",
+   "Fe2O3"
+  ],
+  "textbookPurity": 0.43,
+  "robotPurity": 0.47,
+  "textbookT": 800,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1015
+ },
+ {
+  "target": "KBaPO4",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "BaO"
+  ],
+  "robot": [
+   "KPO3",
+   "BaO"
+  ],
+  "textbookPurity": 0.59,
+  "robotPurity": 0.56,
+  "textbookT": 600,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1013
+ },
+ {
+  "target": "BaNaBO3",
+  "textbook": [
+   "Na2CO3",
+   "BaO",
+   "B2O3"
+  ],
+  "robot": [
+   "BaO",
+   "NaBO2"
+  ],
+  "textbookPurity": 0.33,
+  "robotPurity": 0.05,
+  "textbookT": 800,
+  "robotT": 600,
+  "written": 64,
+  "answers": 1016
+ },
+ {
+  "target": "KMgPO4",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "MgO"
+  ],
+  "robot": [
+   "KPO3",
+   "MgO"
+  ],
+  "textbookPurity": 0.22,
+  "robotPurity": 0.49,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1012
+ },
+ {
+  "target": "NaSrBO3",
+  "textbook": [
+   "Na2CO3",
+   "SrO",
+   "B2O3"
+  ],
+  "robot": [
+   "NaBO2",
+   "SrO"
+  ],
+  "textbookPurity": 0.5,
+  "robotPurity": 0.35,
+  "textbookT": 800,
+  "robotT": 600,
+  "written": 35,
+  "answers": 1015
+ },
+ {
+  "target": "K3Bi2(PO4)3",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "Bi2O3"
+  ],
+  "robot": [
+   "Bi2O3",
+   "KPO3"
+  ],
+  "textbookPurity": 0.48,
+  "robotPurity": 0.85,
+  "textbookT": 600,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1006
+ },
+ {
+  "target": "K2Zr(PO4)2",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "ZrO2"
+  ],
+  "robot": [
+   "KPO3",
+   "ZrO2"
+  ],
+  "textbookPurity": 0.12,
+  "robotPurity": 0.75,
+  "textbookT": 800,
+  "robotT": 800,
+  "written": 0,
+  "answers": 1020
+ },
+ {
+  "target": "K3Al2(PO4)3",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "Al2O3"
+  ],
+  "robot": [
+   "KPO3",
+   "Al2O3"
+  ],
+  "textbookPurity": 0.47,
+  "robotPurity": 0.59,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1006
+ },
+ {
+  "target": "KTiPO5",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "TiO2"
+  ],
+  "robot": [
+   "TiO2",
+   "KPO3"
+  ],
+  "textbookPurity": 0.66,
+  "robotPurity": 0.62,
+  "textbookT": 800,
+  "robotT": 700,
+  "written": 1,
+  "answers": 1002
+ },
+ {
+  "target": "KNiPO4",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "NiO"
+  ],
+  "robot": [
+   "KPO3",
+   "NiO"
+  ],
+  "textbookPurity": 0.25,
+  "robotPurity": 0.69,
+  "textbookT": 800,
+  "robotT": 800,
+  "written": 0,
+  "answers": 1011
+ },
+ {
+  "target": "K3Fe2(PO4)3",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "Fe2O3"
+  ],
+  "robot": [
+   "KPO3",
+   "Fe2O3"
+  ],
+  "textbookPurity": 0.39,
+  "robotPurity": 0.68,
+  "textbookT": 800,
+  "robotT": 700,
+  "written": 0,
+  "answers": 1015
+ },
+ {
+  "target": "KNbWO6",
+  "textbook": [
+   "K2CO3",
+   "Nb2O5",
+   "WO3"
+  ],
+  "robot": [
+   "WO3",
+   "KNbO3"
+  ],
+  "textbookPurity": 0.66,
+  "robotPurity": 0.61,
+  "textbookT": 600,
+  "robotT": 800,
+  "written": 0,
+  "answers": 1023
+ },
+ {
+  "target": "KTa2PO8",
+  "textbook": [
+   "K2CO3",
+   "NH4H2PO4",
+   "Ta2O5"
+  ],
+  "robot": [
+   "KPO3",
+   "Ta2O5"
+  ],
+  "textbookPurity": 0.21,
+  "robotPurity": 0.16,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 1,
+  "answers": 996
+ },
+ {
+  "target": "Li3Y2(BO3)3",
+  "textbook": [
+   "Li2CO3",
+   "Y2O3",
+   "B2O3"
+  ],
+  "robot": [
+   "LiBO2",
+   "Y2O3"
+  ],
+  "textbookPurity": 0.12,
+  "robotPurity": 0.17,
+  "textbookT": 600,
+  "robotT": 700,
+  "written": 133,
+  "answers": 1015
+ },
+ {
+  "target": "Na2Al2B2O7",
+  "textbook": [
+   "Na2CO3",
+   "Al2O3",
+   "B2O3"
+  ],
+  "robot": [
+   "Al2O3",
+   "NaBO2"
+  ],
+  "textbookPurity": 0.46,
+  "robotPurity": 0.6,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 26,
+  "answers": 1023
+ },
+ {
+  "target": "NaSiBO4",
+  "textbook": [
+   "Na2CO3",
+   "SiO2",
+   "B2O3"
+  ],
+  "robot": [
+   "NaBO2",
+   "SiO2"
+  ],
+  "textbookPurity": 0.18,
+  "robotPurity": 0.0,
+  "textbookT": 600,
+  "robotT": 600,
+  "written": 196,
+  "answers": 1020
+ },
+ {
+  "target": "KTiNbO5",
+  "textbook": [
+   "K2CO3",
+   "TiO2",
+   "Nb2O5"
+  ],
+  "robot": [
+   "TiO2",
+   "KNbO3"
+  ],
+  "textbookPurity": 0.27,
+  "robotPurity": 0.18,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 1,
+  "answers": 1019
+ },
+ {
+  "target": "LiSi2BO6",
+  "textbook": [
+   "Li2CO3",
+   "SiO2",
+   "B2O3"
+  ],
+  "robot": [
+   "LiBO2",
+   "SiO2"
+  ],
+  "textbookPurity": 0.46,
+  "robotPurity": 0.27,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 75,
+  "answers": 1020
+ },
+ {
+  "target": "LiNbWO6",
+  "textbook": [
+   "Li2CO3",
+   "Nb2O5",
+   "WO3"
+  ],
+  "robot": [
+   "LiNbO3",
+   "WO3"
+  ],
+  "textbookPurity": 0.05,
+  "robotPurity": 0.17,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 5,
+  "answers": 1024
+ },
+ {
+  "target": "LiZnBO3",
+  "textbook": [
+   "Li2CO3",
+   "ZnO",
+   "B2O3"
+  ],
+  "robot": [
+   "LiBO2",
+   "ZnO"
+  ],
+  "textbookPurity": 0.15,
+  "robotPurity": 0.52,
+  "textbookT": 700,
+  "robotT": 700,
+  "written": 41,
+  "answers": 1022
+ }
+]

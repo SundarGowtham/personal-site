@@ -1,0 +1,33 @@
+# Numbers only the draft at /mira/dev/ prints. Same format as findings.yaml. The live paper never reads this file.
+"d-pairs":
+  status: final
+  source: "src/data/astral-pairs.json, built from MIRA results/astral_validation_set.json and results/phase22/p22d.json. Computed after the fact."
+  values:
+    total: "35"
+    clear: "13"
+    clear_written: "5"
+    clear_unwritten: "8"
+    worse: "6"
+    similar: "16"
+"d-offer":
+  status: final
+  source: "MIRA docs/phases/PHASE25_RESULTS.md 25C, arm e; docs/phases/PHASE27_RESULTS.md 27C"
+  values:
+    own: "15 of the 18"
+    neighbors: "15 of 18"
+    keep_missing: "82%"
+    keep_other: "84%"
+"d-lit":
+  status: final
+  source: "MIRA docs/phases/PHASE20_RESULTS.md; results/phase20/astral_hits_final.json"
+  values:
+    new: "+6.8 points"
+    ci: "[4.0, 9.9]"
+    before: "7 of 35"
+    after: "2 of 35"
+"d-judge":
+  status: final
+  source: "MIRA docs/phases/PHASE24_RESULTS.md"
+  values:
+    hotter: "0.771"
+    n: "86"

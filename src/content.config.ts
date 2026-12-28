@@ -1,8 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const mira = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/mira' }),
+const article = (base: string) => defineCollection({
+  loader: glob({ pattern: '**/*.md', base }),
   schema: z.object({
     title: z.string(),
     part: z.string(),
@@ -13,4 +13,5 @@ const mira = defineCollection({
   }),
 });
 
-export const collections = { mira };
+// mira = the live paper at /mira/. miraDev = the draft in progress at /mira/dev/.
+export const collections = { mira: article('./src/content/mira'), miraDev: article('./src/content/mira-dev') };

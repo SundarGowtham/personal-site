@@ -1,0 +1,43 @@
+---
+// The draft in progress, at /mira/dev/. Text lives in src/content/mira-dev, one file per section, in `order`.
+// The live paper (/mira/, src/content/mira) is separate and is not changed by anything here.
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+const entries = (await getCollection('miraDev')).sort((a, b) => a.data.order - b.data.order);
+const sections = await Promise.all(entries.map(async (e) => ({ e, id: e.id === 'index' ? 'overview' : e.id, Content: (await render(e)).Content })));
+const [first, ...rest] = sections;
+const num = (i: number) => (rest[i].e.data.kind === 'reference' ? 'A' : String(i + 2));
+---
+<Base title="MIRA draft · Where do new ideas come from?" description={first.e.data.summary} contents={true} noindex={true}>
+  <div class="layout">
+    <aside class="toc" id="toc">
+      <nav aria-label="Contents">
+        <p class="toc-title">Draft contents</p>
+        <ol>
+          <li><a href="#overview"><span class="n">1</span>{first.e.data.title}</a></li>
+          {rest.map((c, i) => <li><a href={`#${c.id}`}><span class="n">{num(i)}</span>{c.e.data.title}</a></li>)}
+        </ol>
+      </nav>
+    </aside>
+    <article class="article">
+      <section class="chapter" id="overview">
+        <header class="hero">
+          <p class="kicker">MIRA · draft in progress · the live paper is at <a href="/mira/">/mira/</a></p>
+          <h1>{first.e.data.title}</h1>
+          <p class="dek">{first.e.data.summary}</p>
+        </header>
+        <div class="prose"><first.Content /></div>
+      </section>
+      {rest.map((c, i) => (
+        <section class="chapter" id={c.id} data-status={c.e.data.status}>
+          <header class="chapter-head">
+            <h2><span class="n">{num(i)}</span>{c.e.data.title}</h2>
+            <p class="chapter-dek">{c.e.data.summary}</p>
+          </header>
+          <div class="prose"><c.Content /></div>
+        </section>
+      ))}
+    </article>
+  </div>
+</Base>

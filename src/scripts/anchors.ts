@@ -7,7 +7,7 @@
 //  - The address bar follows you as you read (#chapter-section), so a reload returns to your place,
 //    and the last place you read is offered back the next time you open the page.
 //  - [ and ] jump to the previous and next chapter.
-const KEY = 'mira-place';
+const KEY = location.pathname.startsWith('/mira/dev') ? 'mira-dev-place' : 'mira-place';
 const article = document.querySelector<HTMLElement>('article.article');
 if (article) init(article);
 

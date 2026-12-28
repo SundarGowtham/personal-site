@@ -8,7 +8,7 @@ import path from 'node:path';
 import { LAYERS, REQUIRED, LEARNER_CHAIN } from '../src/lib/layers.mjs';
 import { lookupFinding, refs } from '../src/lib/data.mjs';
 
-const ROOT = path.resolve('src/content/mira');
+const ROOTS = ['src/content/mira', 'src/content/mira-dev'].map((d) => path.resolve(d));
 const registry = fs.readFileSync('src/figures/registry.ts', 'utf8');
 const FIGS = new Set([...registry.matchAll(/^\s*'([\w-]+)':/gm)].map((m) => m[1]));
 
@@ -25,8 +25,9 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
 
 let errors = 0;
 let warnings = 0;
-for (const file of walk(ROOT).sort()) {
+for (const file of ROOTS.flatMap(walk).sort()) {
   const rel = path.relative(process.cwd(), file);
+  const dev = rel.split(path.sep).includes('mira-dev');
   const src = fs.readFileSync(file, 'utf8');
   const fm = (src.match(/^---\n([\s\S]*?)\n---/) || [, ''])[1];
   const kind = (fm.match(/^kind:\s*(\S+)/m) || [, 'concept'])[1];
@@ -80,8 +81,8 @@ for (const file of walk(ROOT).sort()) {
   const brit = text.match(BRITISH);
   if (brit) err(`British spelling "${brit[0]}"`);
 
-  for (const m of body.matchAll(/:f\[([^\]]+)\]/g)) if (!lookupFinding(m[1])) err(`:f[${m[1]}] is not in src/data/findings.yaml`);
-  for (const m of body.matchAll(/:cite\[([^\]]+)\]/g)) for (const k of m[1].split(',')) if (!refs()[k.trim()]) err(`:cite[${k.trim()}] is not in src/data/refs.bib`);
+  for (const m of body.matchAll(/:f\[([^\]]+)\]/g)) if (!lookupFinding(m[1], dev)) err(`:f[${m[1]}] is not in src/data/findings.yaml`);
+  for (const m of body.matchAll(/:cite\[([^\]]+)\]/g)) for (const k of m[1].split(',')) if (!refs(dev)[k.trim()]) err(`:cite[${k.trim()}] is not in src/data/refs.bib`);
 }
 
 console.log(`\nlint:content: ${errors} error(s), ${warnings} warning(s)`);

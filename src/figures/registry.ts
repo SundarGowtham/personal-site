@@ -22,4 +22,5 @@ export const registry: Record<string, () => Promise<FigureModule>> = {
   'information': () => import('./agreement').then((m) => m.view('aim')),
   'bestofn': () => import('./bestofn'),
   'truncation': () => import('./truncation'),
+  'pairs': () => import('./pairs'),
 };

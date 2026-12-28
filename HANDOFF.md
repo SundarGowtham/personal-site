@@ -25,6 +25,7 @@ Build command `npm run build`, output directory `dist`, environment variable `NO
 | what | where |
 |---|---|
 | article text | `src/content/mira/<part>/<chapter>.md` (one file per chapter; all render into `/mira/`, sorted by `order`) |
+| the draft at `/mira/dev/` | text in `src/content/mira-dev/` (one file per section), page in `src/pages/mira/dev/index.astro`, its own numbers and references in `src/data/findings-dev.yaml` and `refs-dev.bib`. Not linked from the site and marked noindex, but public once pushed |
 | the article page | `src/pages/mira/index.astro` (parts, chapter headings, contents rail) |
 | home page text | `src/content/home.md` |
 | which layer shows in which mode | `src/lib/layers.mjs` (the only place) |

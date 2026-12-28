@@ -5,6 +5,7 @@
 //   :cite[amari2016]                     -> a link to the Sources page
 //   ::bibliography                       -> the full reference list
 // An "idea" starts at every h2. "## Title {#my-id}" sets its id; otherwise the id is made from the title.
+import fs from 'node:fs';
 import { visit, SKIP } from 'unist-util-visit';
 import { LAYERS } from './layers.mjs';
 import { lookupFinding, refs } from './data.mjs';
@@ -32,8 +33,14 @@ function layerProps(name, id) {
   };
 }
 
-function bibliographyHtml() {
-  const all = Object.values(refs()).sort((a, b) => a.short.localeCompare(b.short));
+// The draft lists only what it cites; the live paper lists everything in refs.bib.
+const DEV_DIR = 'src/content/mira-dev';
+const citedInDev = () => new Set(fs.readdirSync(DEV_DIR).filter((f) => f.endsWith('.md')).flatMap((f) =>
+  [...fs.readFileSync(`${DEV_DIR}/${f}`, 'utf8').matchAll(/:cite\[([^\]]+)\]/g)].flatMap((m) => m[1].split(',').map((k) => k.trim()))));
+
+function bibliographyHtml(dev) {
+  const cited = dev ? citedInDev() : null;
+  const all = Object.values(refs(dev)).filter((r) => !cited || cited.has(r.key)).sort((a, b) => a.short.localeCompare(b.short));
   const items = all.map((r) => {
     const where = [r.journal || r.booktitle || r.publisher || r.howpublished, r.volume, r.year].filter(Boolean).join(', ');
     const link = r.url ? ` <a href="${esc(r.url)}">link</a>` : r.eprint ? ` <a href="https://arxiv.org/abs/${esc(r.eprint)}">arXiv:${esc(r.eprint)}</a>` : '';
@@ -45,7 +52,7 @@ function bibliographyHtml() {
 // Every MIRA page is rendered into one long article at /mira/. Inside it, a page's ideas become h3s with
 // ids prefixed by the page name ("tilt-natural"), and links to the old per-page URLs become in-page anchors.
 const pageOf = (file) => {
-  const m = String(file.path || file.history?.[0] || '').match(/content\/mira\/(?:.*\/)?([^/]+)\.md$/);
+  const m = String(file.path || file.history?.[0] || '').match(/content\/mira(?:-dev)?\/(?:.*\/)?([^/]+)\.md$/);
   return m ? (m[1] === 'index' ? 'overview' : m[1]) : null;
 };
 export const rewriteHref = (url) => {
@@ -58,6 +65,7 @@ export const rewriteHref = (url) => {
 export default function remarkLayers() {
   return (tree, file) => {
     const page = pageOf(file);
+    const dev = /content\/mira-dev\//.test(String(file.path || file.history?.[0] || ''));
     let idea = page || 'top';
     const seen = new Map();
     const nextId = (name) => {
@@ -81,7 +89,7 @@ export default function remarkLayers() {
         node.data = { ...(node.data || {}), hProperties: { id: idea, className: ['idea'] } };
         return;
       }
-      if (page && node.type === 'link' && node.url.startsWith('/mira/')) {
+      if (page && !dev && node.type === 'link' && node.url.startsWith('/mira/')) {
         node.url = rewriteHref(node.url);
       }
 
@@ -122,7 +130,7 @@ export default function remarkLayers() {
           return SKIP;
         }
         if (node.name === 'bibliography') {
-          parent.children[index] = { type: 'html', value: bibliographyHtml() };
+          parent.children[index] = { type: 'html', value: bibliographyHtml(dev) };
           return SKIP;
         }
         fail(`Unknown directive "::${node.name}"`, node);
@@ -131,7 +139,7 @@ export default function remarkLayers() {
       if (node.type === 'textDirective') {
         const label = text(node);
         if (node.name === 'f') {
-          const hit = lookupFinding(label);
+          const hit = lookupFinding(label, dev);
           if (!hit) fail(`No finding value "${label}" in src/data/findings.yaml`, node);
           parent.children[index] = {
             type: 'html',
@@ -142,7 +150,7 @@ export default function remarkLayers() {
         if (node.name === 'cite') {
           const keys = label.split(',').map((k) => k.trim());
           const parts = keys.map((k) => {
-            const r = refs()[k];
+            const r = refs(dev)[k];
             if (!r) fail(`No reference "${k}" in src/data/refs.bib`, node);
             return `<a class="cite" href="${page ? '' : '/mira/'}#ref-${esc(k)}">${esc(r.short)}</a>`;
           });
