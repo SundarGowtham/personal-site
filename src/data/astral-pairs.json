@@ -190,7 +190,7 @@
    "LiPO3",
    "V2O3"
   ],
-  "textbookPurity": 0.0,
+  "textbookPurity": 0,
   "robotPurity": 0.07,
   "textbookT": 900,
   "robotT": 900,
@@ -551,7 +551,7 @@
    "SiO2"
   ],
   "textbookPurity": 0.18,
-  "robotPurity": 0.0,
+  "robotPurity": 0,
   "textbookT": 600,
   "robotT": 600,
   "written": 196,

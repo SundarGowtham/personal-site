@@ -81,7 +81,14 @@ for (const file of ROOTS.flatMap(walk).sort()) {
   const brit = text.match(BRITISH);
   if (brit) err(`British spelling "${brit[0]}"`);
 
-  for (const m of body.matchAll(/:f\[([^\]]+)\]/g)) if (!lookupFinding(m[1], dev)) err(`:f[${m[1]}] is not in src/data/findings.yaml`);
+  for (const m of body.matchAll(/:f\[([^\]]+)\]/g)) if (!lookupFinding(m[1], dev)) err(`:f[${m[1]}] is not in src/data/${dev ? 'numbers.yaml (then run "npm run numbers")' : 'findings.yaml'}`);
+  // The draft: results come from pointers. Other people's numbers are fine: put <!-- n-ok: reason --> on the same line.
+  if (dev) lines.forEach((line, i) => {
+    if (/<!--\s*n-ok:/.test(line)) return;
+    const bare = line.replace(/:f\[[^\]]*\]/g, '').replace(/`[^`]*`/g, '').replace(/\$[^$]*\$/g, '').replace(/\]\([^)]*\)/g, ']').replace(/:cite\[[^\]]*\]/g, '');
+    const m = bare.match(/\d[\d,.]*\s?%|[+−-]?\d+(\.\d+)? points|\b\d+\.\d+\b|\b\d+ of (the )?\d+\b|\b\d+\/\d+\b/);
+    if (m) warn(`line ${i + 1}: "${m[0]}" is typed by hand; point to it from numbers.yaml, or mark the line <!-- n-ok: reason -->`);
+  });
   for (const m of body.matchAll(/:cite\[([^\]]+)\]/g)) for (const k of m[1].split(',')) if (!refs(dev)[k.trim()]) err(`:cite[${k.trim()}] is not in src/data/refs.bib`);
 }
 

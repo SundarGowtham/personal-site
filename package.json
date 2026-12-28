@@ -6,8 +6,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "astro dev --force",
+    "numbers": "node scripts/numbers.mjs",
+    "build": "node scripts/numbers.mjs --check && node scripts/lint-content.mjs && astro build --force && node scripts/check-built.mjs",
     "preview": "astro preview",
     "lint:content": "node scripts/lint-content.mjs",
     "check": "npm run lint:content && npm run build && node scripts/check.mjs"

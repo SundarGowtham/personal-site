@@ -9,6 +9,7 @@ nvm use               # Node 22, from .nvmrc
 npm ci
 npm run dev           # http://localhost:4321
 npm run build         # static output in dist/
+npm run numbers       # draft numbers: follow numbers.yaml into the MIRA repo at the locked commit
 npm run lint:content  # content rules (layers, banned words, findings keys)
 npm run check         # lint + build + headless browser test of every page, mode and theme
 ```
@@ -25,11 +26,12 @@ Build command `npm run build`, output directory `dist`, environment variable `NO
 | what | where |
 |---|---|
 | article text | `src/content/mira/<part>/<chapter>.md` (one file per chapter; all render into `/mira/`, sorted by `order`) |
-| the draft at `/mira/dev/` | text in `src/content/mira-dev/` (one file per section), page in `src/pages/mira/dev/index.astro`, its own numbers and references in `src/data/findings-dev.yaml` and `refs-dev.bib`. Not linked from the site and marked noindex, but public once pushed |
+| the draft at `/mira/dev/` | text in `src/content/mira-dev/` (one file per section), page in `src/pages/mira/dev/index.astro`, its own references in `src/data/refs-dev.bib` and its numbers in `src/data/numbers.yaml`. Not linked from the site and marked noindex, but public once pushed |
 | the article page | `src/pages/mira/index.astro` (parts, chapter headings, contents rail) |
 | home page text | `src/content/home.md` |
 | which layer shows in which mode | `src/lib/layers.mjs` (the only place) |
 | numbers the prose may print | `src/data/findings.yaml`, cited as `:f[27.validator]` |
+| numbers the draft may print | `src/data/numbers.yaml` holds pointers, never values. After editing it run `npm run numbers` and commit `numbers.generated.json` too. To move to newer results: `npm run numbers -- --bump latest`, read the list, then add `--write`. Restart `npm run dev` to see new values |
 | references | `src/data/refs.bib`, cited as `:cite[amari2016]` |
 | figures | `src/figures/`, registered by name in `src/figures/registry.ts` |
 | colors, type | `src/styles/tokens.css`; layout in `base.css`, layers in `layers.css`, figure chrome in `figures.css` |

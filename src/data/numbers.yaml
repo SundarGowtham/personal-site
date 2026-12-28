@@ -1,0 +1,185 @@
+# Pointers only. Never type a result here: say where it lives in the MIRA repo and how to print it.
+# `npm run numbers` follows every pointer at the commit in `lock` and writes numbers.generated.json.
+#
+# at:    file # path to the value. Lists are searched by a matching key: targets[target=KNiPO4]
+# show:  how to print it. {0} is the first `at`. Filters: int, pct, points, points_ci, dec3, str
+# means: one plain sentence. A person checks it once against the source.
+# kind:  predicted-held | predicted-failed | measured | counted-after | outside-lab
+#        measured = planned, with no prediction. counted-after = decided after seeing results.
+# prereg: the pre-registration file, where there is one.
+lock:
+  repo: https://github.com/SundarGowtham/MIRA
+  commit: 66d84403b5f117fec45fe78a4575a7ee7ad28695
+
+numbers:
+  # ---- Section 1, Part 1: one recipe ----
+  knipo4.textbook:
+    at: "results/astral_validation_set.json # targets[target=KNiPO4].trad_best_purity"
+    show: "{0|pct}"
+    means: "Best purity the robot lab measured for KNiPO4 from the textbook powders."
+    kind: outside-lab
+  knipo4.robot:
+    at: "results/astral_validation_set.json # targets[target=KNiPO4].pred_best_purity"
+    show: "{0|pct}"
+    means: "Best purity the robot lab measured for KNiPO4 from its own choice of powders."
+    kind: outside-lab
+  knipo4.textbook_temp:
+    at: "results/astral_validation_set.json # targets[target=KNiPO4].trad_best_T"
+    show: "{0|int} °C"
+    means: "Firing temperature that gave the textbook powders their best purity."
+    kind: outside-lab
+  knipo4.robot_temp:
+    at: "results/astral_validation_set.json # targets[target=KNiPO4].pred_best_T"
+    show: "{0|int} °C"
+    means: "Firing temperature that gave the robot's powders their best purity."
+    kind: outside-lab
+  knipo4.tries:
+    at: "results/phase22/p22d.json # P_22D_1.per_target.KNiPO4.n_rows"
+    show: "{0|int}"
+    means: "Times the untrained model was asked for a KNiPO4 recipe."
+    kind: measured
+    prereg: docs/phases/PHASE22_PREREG.md
+  knipo4.written:
+    at: "results/phase22/p22d.json # P_22D_1.per_target.KNiPO4.count"
+    show: "{0|int}"
+    means: "Times it wrote exactly the robot's powders for KNiPO4."
+    kind: measured
+    prereg: docs/phases/PHASE22_PREREG.md
+  knipo4.mentions:
+    at: "results/phase25/p25b.json # counts.mention_rows"
+    show: "{0|int}"
+    means: "KNiPO4 tries where the name KPO3 appears in the model's reasoning before its answer."
+    kind: measured
+    prereg: docs/phases/PHASE25_PREREG.md
+
+  # ---- Used by the current draft ----
+  p22d.seen:
+    at: ["results/phase22/p22d.json # P_22D_1.n_seen", "results/phase22/p22d.json # P_22D_1.n_targets"]
+    show: "{0|int}/{1|int}"
+    means: "Robot recipes the untrained model wrote at least once in 1,024 tries. The prediction was 18 or more."
+    kind: predicted-failed
+    prereg: docs/phases/PHASE22_PREREG.md
+  p22d.unseen:
+    at: "results/phase23/p23a.json # astral_unseen_sets.n"
+    show: "{0|int}"
+    means: "Robot recipes the untrained model never wrote in 1,024 tries."
+    kind: measured
+    prereg: docs/phases/PHASE22_PREREG.md
+  p23a.blocked:
+    at: ["results/phase23/p23a.json # astral_unseen_sets.n_needing_an_atom_base_never_proposed", "results/phase23/p23a.json # astral_unseen_sets.n"]
+    show: "{0|int} of {1|int}"
+    means: "Never-written robot recipes that need a powder the model never proposed for that compound."
+    kind: measured
+    prereg: docs/phases/PHASE23_PREREG.md
+  p22a.diff:
+    at: "results/phase22/p22a.json # P_22A_1.point"
+    show: "{0|points}"
+    means: "Extra share of new recipes from the editing search, over simply sampling again. 40 held-out compounds. Not the same measure as d-lit.new."
+    kind: predicted-held
+    prereg: docs/phases/PHASE22_PREREG.md
+  p22a.ci:
+    at: "results/phase22/p22a.json # P_22A_1.ci95"
+    show: "{0|points_ci}"
+    means: "95% interval for p22a.diff."
+    kind: predicted-held
+    prereg: docs/phases/PHASE22_PREREG.md
+  p22a.hits:
+    at: "results/phase22/p22a.json # P_22A_2.hits_22A_F"
+    show: "{0|str}"
+    means: "Robot recipes written by the editing search, in 32 tries per compound."
+    kind: predicted-held
+    prereg: docs/phases/PHASE22_PREREG.md
+  p22a.base_hits:
+    at: "results/phase20/astral_hits_final.json # by_model.base.exact_full"
+    show: "{0|str}"
+    means: "Robot recipes written by the untrained model, in 32 tries per compound."
+    kind: measured
+  d-lit.new:
+    at: "results/phase20/p20_1_final.json # raw_P_18A_2_primary.by_step.S1.diff"
+    show: "{0|points}"
+    means: "Extra probability on new recipes after SFT on the literature, over simply sampling again. 62 compounds. Not the same measure as p22a.diff."
+    kind: measured
+    prereg: docs/phases/PHASE20_PREREG.md
+  d-lit.ci:
+    at: "results/phase20/p20_1_final.json # raw_P_18A_2_primary.by_step.S1.ci95"
+    show: "{0|points_ci}"
+    means: "95% interval for d-lit.new."
+    kind: measured
+    prereg: docs/phases/PHASE20_PREREG.md
+  d-lit.before:
+    at: "results/phase20/astral_hits_final.json # by_model.base.exact_full"
+    show: "{0|str}"
+    means: "Robot recipes written by the untrained model, in 32 tries per compound."
+    kind: measured
+  d-lit.after:
+    at: "results/phase20/astral_hits_final.json # by_model.sft_corpus_full.exact_full"
+    show: "{0|str}"
+    means: "Robot recipes written after SFT on the literature, in 32 tries per compound."
+    kind: measured
+  d-offer.own:
+    at: ["results/phase25/p25c.json # P_25C_2.e", "results/phase25/p25c.json # P_25C_2.n"]
+    show: "{0|int} of the {1|int}"
+    means: "Never-written robot recipes the model wrote once offered powders from its own recipes for other compounds."
+    kind: predicted-held
+    prereg: docs/phases/PHASE25_PREREG.md
+  d-offer.keep_missing:
+    at: "results/phase27/p27c.json # arms.e.step1.missing[2]"
+    show: "{0|pct}"
+    means: "How often the model kept an offered powder when it was the missing one."
+    kind: counted-after
+  d-offer.keep_other:
+    at: "results/phase27/p27c.json # arms.e.step1.other_all_35[2]"
+    show: "{0|pct}"
+    means: "How often the model kept an offered powder when it was any other one."
+    kind: counted-after
+  astral.agreement:
+    at: ["results/astral_validator_correlation.json # validator.stats.agree", "results/astral_validator_correlation.json # validator.stats.n_decided"]
+    show: "{0|int}/{1|int}"
+    means: "Pairs where the checker scored the purer recipe higher. One of the 35 pairs was a tie."
+    kind: measured
+  19.agreement:
+    at: ["results/ranker_v2_astral_gate.json # n_agree", "results/ranker_v2_astral_gate.json # n_pairs"]
+    show: "{0|int}/{1|int}"
+    means: "Pairs where the ranker scored the purer recipe higher. The bar set beforehand was 24."
+    kind: predicted-failed
+  19.bar:
+    at: ["results/ranker_v2_astral_gate.json # threshold_n", "results/ranker_v2_astral_gate.json # n_pairs"]
+    show: "{0|int}/{1|int}"
+    means: "The bar the ranker had to clear, set before scoring."
+    kind: measured
+  d-judge.hotter:
+    at: "results/phase24/stage1_scores.json # arms.secondary_tammann_normalized.all.hotter.agreement"
+    show: "{0|dec3}"
+    means: "How often 'pick the hotter recipe' picked the better one, with temperatures mixed. 345 pairs."
+    kind: measured
+    prereg: docs/phases/PHASE24_PREREG.md
+  p23a.elsewhere:
+    at: ["results/paper/derived.json # blocked.elsewhere", "results/paper/derived.json # blocked.n"]
+    show: "{0|int} of {1|int}"
+    means: "Missing powders that the untrained model did write at least once for one of the other 34 compounds."
+    kind: measured
+  d-pairs.clear:
+    at: "results/paper/derived.json # pairs.clear"
+    show: "{0|int}"
+    means: "Compounds where the robot's powders were purer by 10 points or more."
+    kind: counted-after
+  d-pairs.clear_written:
+    at: "results/paper/derived.json # pairs.clear_written"
+    show: "{0|int}"
+    means: "Of those clear wins, the ones the untrained model wrote at least once in 1,024 tries."
+    kind: counted-after
+  d-pairs.clear_unwritten:
+    at: "results/paper/derived.json # pairs.clear_unwritten"
+    show: "{0|int}"
+    means: "Of those clear wins, the ones it never wrote in 1,024 tries."
+    kind: counted-after
+  d-pairs.worse:
+    at: "results/paper/derived.json # pairs.worse"
+    show: "{0|int}"
+    means: "Compounds where the robot's powders were less pure by 10 points or more."
+    kind: counted-after
+  d-pairs.similar:
+    at: "results/paper/derived.json # pairs.similar"
+    show: "{0|int}"
+    means: "Compounds where the two purities were within 10 points."
+    kind: counted-after

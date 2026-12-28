@@ -1,7 +1,7 @@
 // Turns the authoring directives into HTML:
 //   :::eli5 ... :::                      -> <section class="layer ..." id="<idea>--eli5">
 //   ::fig{name="x" caption="..."}        -> <figure class="fig" data-fig="x">
-//   :f[27.validator]                     -> a number from src/data/findings.yaml
+//   :f[27.validator]                     -> a number from src/data/findings.yaml (the draft: numbers.yaml)
 //   :cite[amari2016]                     -> a link to the Sources page
 //   ::bibliography                       -> the full reference list
 // An "idea" starts at every h2. "## Title {#my-id}" sets its id; otherwise the id is made from the title.
@@ -77,6 +77,8 @@ export default function remarkLayers() {
     const fail = (msg, node) => file.fail(msg, node);
 
     visit(tree, (node, index, parent) => {
+      // Notes to the linter stay out of the page.
+      if (node.type === 'html' && /^<!--\s*n-ok:/.test(node.value)) { node.value = ''; return; }
       if (node.type === 'heading' && node.depth === 2) {
         let title = text(node);
         const m = title.match(/\s*\{#([\w-]+)\}\s*$/);
@@ -140,7 +142,7 @@ export default function remarkLayers() {
         const label = text(node);
         if (node.name === 'f') {
           const hit = lookupFinding(label, dev);
-          if (!hit) fail(`No finding value "${label}" in src/data/findings.yaml`, node);
+          if (!hit) fail(`No finding value "${label}" in src/data/${dev ? 'numbers.yaml' : 'findings.yaml'}`, node);
           parent.children[index] = {
             type: 'html',
             value: `<span class="num" data-f="${esc(label)}" data-status="${esc(hit.entry.status)}" title="${esc(hit.entry.source || '')}">${esc(hit.text)}</span>`,

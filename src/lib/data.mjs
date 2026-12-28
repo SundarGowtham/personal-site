@@ -5,18 +5,27 @@ import { load as yamlLoad } from 'js-yaml';
 
 const root = path.resolve(process.cwd(), 'src/data');
 
-// The draft at /mira/dev/ also reads findings-dev.yaml and refs-dev.bib. The live paper never does.
+// The live paper reads findings.yaml. The draft at /mira/dev/ reads only numbers.generated.json, which
+// scripts/numbers.mjs builds from pointers into the MIRA repo; it has no fallback. refs-dev.bib is the draft's too.
 const findingsCache = {};
 export function findings(dev = false) {
   if (!findingsCache[dev]) {
     const read = (f) => yamlLoad(fs.readFileSync(path.join(root, f), 'utf8'));
-    findingsCache[dev] = dev ? { ...read('findings.yaml'), ...read('findings-dev.yaml') } : read('findings.yaml');
+    findingsCache[dev] = dev ? JSON.parse(fs.readFileSync(path.join(root, 'numbers.generated.json'), 'utf8')) : read('findings.yaml');
   }
   return findingsCache[dev];
 }
 
 // ":f[27.validator]" -> { text, entry }
 export function lookupFinding(key, dev = false) {
+  if (dev) {
+    const { numbers, commit } = findings(true);
+    const k = key.trim();
+    if (!Object.hasOwn(numbers, k)) return null;
+    const n = numbers[k];
+    const source = `${n.means} Source: ${[...new Set(n.sources.map((s) => s.file))].join(', ')} at ${commit.slice(0, 7)}`;
+    return { text: n.text, entry: { status: 'final', source }, id: k };
+  }
   const [id, ...rest] = key.trim().split('.');
   const entry = findings(dev)[id];
   const field = rest.join('.');
