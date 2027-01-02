@@ -59,7 +59,9 @@ function init(article: HTMLElement) {
   mark.className = 'link-mark';
   mark.setAttribute('aria-label', 'Copy a link to this paragraph');
   mark.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4a2.6 2.6 0 0 0 3.7 0l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.8.8M9.4 6.6a2.6 2.6 0 0 0-3.7 0L3.5 8.8a2.6 2.6 0 0 0 3.7 3.7l.8-.8"/></svg>';
-  document.body.appendChild(mark);
+  // not on the draft: there, hovering and selecting text stay fully native
+  const draft = location.pathname.startsWith('/mira/dev');
+  if (!draft) document.body.appendChild(mark);
   let over: HTMLElement | null = null;
   const place = () => {
     if (!over) return;
@@ -67,12 +69,12 @@ function init(article: HTMLElement) {
     const isHeading = over.tagName === 'H3';
     mark.style.translate = `${r.left - 34 + scrollX}px ${r.top + scrollY + (isHeading ? r.height / 2 - 11 : 4)}px`;
   };
-  article.addEventListener('pointerover', (e) => {
+  if (!draft) article.addEventListener('pointerover', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('.linkable');
     if (!b || b === over) return;
     over = b; place(); mark.classList.add('on');
   });
-  article.addEventListener('pointerleave', () => { mark.classList.remove('on'); over = null; });
+  if (!draft) article.addEventListener('pointerleave', () => { mark.classList.remove('on'); over = null; });
   mark.addEventListener('pointerenter', () => mark.classList.add('on'));
   mark.addEventListener('click', async () => {
     if (!over) return;

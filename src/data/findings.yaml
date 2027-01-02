@@ -192,3 +192,72 @@
     rssft_parse: "100%"
     e3_parse: "98.4%"
     e3c_parse: "100%"
+
+"p20":
+  status: final
+  source: "MIRA docs/phases/PHASE20_RESULTS.md P-20-1 (full-sequence SFT on the model's own samples; new-support mass minus Base's resampling floor, 62 targets)"
+  values:
+    e3: "−0.0036"
+    e3_ci: "[−0.0106, +0.0040]"
+    e3c: "+0.0030"
+    e3c_ci: "[−0.0052, +0.0118]"
+
+"p22a":
+  status: final
+  source: "MIRA docs/phases/PHASE22_RESULTS.md P-22A-1/2 (Base as a mutation operator, 8 generations, held-out targets)"
+  values:
+    diff: "+7.2 points"
+    ci: "[+4.5, +10.2]"
+    targets: "40"
+    search: "9.2%"
+    floor: "2.0%"
+    hits: "9/35"
+    base_hits: "7/35"
+
+"p22d":
+  status: final
+  source: "MIRA docs/phases/PHASE22_RESULTS.md P-22D-1 (Base, 1,024 samples per ASTRAL target)"
+  values:
+    seen: "17/35"
+    unseen: "18"
+    n: "1,024"
+
+"p22c1":
+  status: final
+  source: "MIRA docs/phases/PHASE22_RESULTS.md P-22C-1/2 (RL with a count-based novelty bonus, step 300, held-out targets)"
+  values:
+    rate: "10.1%"
+    rate_ci: "[5.2, 14.8]"
+    floor: "16.1%"
+    floor_ci: "[9.8, 22.1]"
+    hits: "11/35"
+    hits_base: "6/35"
+    hits_p: "0.125"
+
+"p23a":
+  status: final
+  source: "MIRA docs/phases/PHASE23_RESULTS.md 23A (share of parsed samples by novelty type, held-out targets; Base d1024/232 reference)"
+  values:
+    floor_atom: "1.0%"
+    rl_atom: "1.0%"
+    floor_cond: "6.1%"
+    rl_cond: "9.0%"
+    search_atom: "4.2%"
+    corpus_atom: "6.4%"
+    blocked: "17 of 18"
+    elsewhere: "15 of 17"
+
+"p23b":
+  status: final
+  source: "MIRA docs/phases/PHASE23_RESULTS.md 23B (35 ASTRAL targets, 3 seeds, 6,720 children per arm; recovery = exact precursor-set match on the 18 sets Base never wrote)"
+  values:
+    swap: "8 of 18"
+    mutation: "1 of 18"
+    unfiltered: "0 of 18"
+    chance: "0.58"
+    p: "3.0 × 10⁻⁸"
+    mcnemar_p: "0.0078"
+    valid_swap: "0.33"
+    valid_mutation: "0.96"
+    supplied: "30"
+    completed: "12 of 30"

@@ -2,8 +2,8 @@
 //   :::eli5 ... :::                      -> <section class="layer ..." id="<idea>--eli5">
 //   ::fig{name="x" caption="..."}        -> <figure class="fig" data-fig="x">
 //   :f[27.validator]                     -> a number from src/data/findings.yaml (the draft: numbers.yaml)
-//   :cite[amari2016]                     -> a link to the Sources page
-//   ::bibliography                       -> the full reference list
+//   :cite[amari2016]                     -> a link to the reference list. The draft prints [1], [2, 3] in order of first use
+//   ::bibliography                       -> the reference list (the draft: numbered, and only what it cites)
 // An "idea" starts at every h2. "## Title {#my-id}" sets its id; otherwise the id is made from the title.
 import fs from 'node:fs';
 import { visit, SKIP } from 'unist-util-visit';
@@ -33,14 +33,41 @@ function layerProps(name, id) {
   };
 }
 
-// The draft lists only what it cites; the live paper lists everything in refs.bib.
+// The draft numbers its references in the order the text first cites them and lists only those.
 const DEV_DIR = 'src/content/mira-dev';
-const citedInDev = () => new Set(fs.readdirSync(DEV_DIR).filter((f) => f.endsWith('.md')).flatMap((f) =>
-  [...fs.readFileSync(`${DEV_DIR}/${f}`, 'utf8').matchAll(/:cite\[([^\]]+)\]/g)].flatMap((m) => m[1].split(',').map((k) => k.trim()))));
+const citedInDev = () => {
+  const order = (t) => Number(t.match(/^order:\s*([\d.]+)/m)?.[1] ?? Infinity);
+  const files = fs.readdirSync(DEV_DIR).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(`${DEV_DIR}/${f}`, 'utf8')).sort((x, y) => order(x) - order(y));
+  return [...new Set(files.flatMap((t) => [...t.matchAll(/:cite\[([^\]]+)\]/g)].flatMap((m) => m[1].split(',').map((k) => k.trim()))))];
+};
+
+// "Chen, Jiadong and Cross, Samuel R. and others" -> "J. Chen, S. R. Cross, et al."
+const authorList = (a = '') => {
+  const names = a.split(/\s+and\s+/).map((n) => {
+    if (n === 'others') return 'et al.';
+    if (/^\{.*\}$/.test(n) || !n.includes(',')) return n.replace(/[{}]/g, '');
+    const [last, first] = n.split(/,\s*/);
+    return `${first.split(/\s+/).map((w) => w.split('-').map((x) => `${x[0]}.`).join('-')).join(' ')} ${last}`;
+  });
+  return names.length === 2 && names[1] !== 'et al.' ? names.join(' and ') : names.join(', ');
+};
+
+function numberedBibliography() {
+  const all = refs(true);
+  const items = citedInDev().filter((k) => all[k]).map((k) => {
+    const r = all[k];
+    const href = r.url || (r.eprint && `https://arxiv.org/abs/${r.eprint}`);
+    const label = r.url?.startsWith('https://doi.org/') ? `doi:${r.url.slice(16)}` : r.eprint && !r.url ? `arXiv:${r.eprint}` : r.url?.replace(/^https?:\/\/([^/]+).*$/, '$1');
+    const where = [r.journal || r.booktitle || r.publisher || r.howpublished, [r.volume, r.pages].filter(Boolean).join(', ')].filter(Boolean).join(' ');
+    const tail = [authorList(r.author), `<i>${esc(r.title || '')}</i>`, esc([where, r.year && `(${r.year})`].filter(Boolean).join(' '))];
+    return `<li id="ref-${esc(k)}">${esc(tail[0]).replace(/\.$/, '')}. ${tail[1]}. ${tail[2]}.${href ? ` <a href="${esc(href)}">${esc(label)}</a>` : ''}</li>`;
+  });
+  return `<ol class="bibliography numbered">${items.join('\n')}</ol>`;
+}
 
 function bibliographyHtml(dev) {
-  const cited = dev ? citedInDev() : null;
-  const all = Object.values(refs(dev)).filter((r) => !cited || cited.has(r.key)).sort((a, b) => a.short.localeCompare(b.short));
+  if (dev) return numberedBibliography();
+  const all = Object.values(refs()).sort((a, b) => a.short.localeCompare(b.short));
   const items = all.map((r) => {
     const where = [r.journal || r.booktitle || r.publisher || r.howpublished, r.volume, r.year].filter(Boolean).join(', ');
     const link = r.url ? ` <a href="${esc(r.url)}">link</a>` : r.eprint ? ` <a href="https://arxiv.org/abs/${esc(r.eprint)}">arXiv:${esc(r.eprint)}</a>` : '';
@@ -151,12 +178,14 @@ export default function remarkLayers() {
         }
         if (node.name === 'cite') {
           const keys = label.split(',').map((k) => k.trim());
+          const order = dev ? citedInDev() : null;
           const parts = keys.map((k) => {
             const r = refs(dev)[k];
-            if (!r) fail(`No reference "${k}" in src/data/refs.bib`, node);
+            if (!r) fail(`No reference "${k}" in src/data/${dev ? 'refs-dev.bib' : 'refs.bib'}`, node);
+            if (dev) return `<a href="#ref-${esc(k)}" title="${esc(`${r.short}. ${r.title || ''}`)}">${order.indexOf(k) + 1}</a>`;
             return `<a class="cite" href="${page ? '' : '/mira/'}#ref-${esc(k)}">${esc(r.short)}</a>`;
           });
-          parent.children[index] = { type: 'html', value: `(${parts.join('; ')})` };
+          parent.children[index] = { type: 'html', value: dev ? `<sup class="cite-n">[${parts.join(', ')}]</sup>` : `(${parts.join('; ')})` };
           return SKIP;
         }
         // Anything else that merely looks like a directive (for example "3:1") goes back to plain text.

@@ -52,6 +52,17 @@ numbers:
     kind: measured
     prereg: docs/phases/PHASE25_PREREG.md
 
+  corpus.k2co3:
+    at: "results/corpus_coverage.json # traditional_precursor_corpus_freq.K2CO3"
+    show: "{0|int}"
+    means: "Times K2CO3 is listed as a starting powder in the 17,616 text-mined published recipes (Kononova set)."
+    kind: measured
+  corpus.kpo3:
+    at: "results/corpus_coverage.json # novel_precursor_corpus_freq.KPO3"
+    show: "{0|int}"
+    means: "Times KPO3 is listed as a starting powder in the same 17,616 published recipes."
+    kind: measured
+
   # ---- Used by the current draft ----
   p22d.seen:
     at: ["results/phase22/p22d.json # P_22D_1.n_seen", "results/phase22/p22d.json # P_22D_1.n_targets"]

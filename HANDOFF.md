@@ -10,7 +10,7 @@ npm ci
 npm run dev           # http://localhost:4321
 npm run build         # static output in dist/
 npm run numbers       # draft numbers: follow numbers.yaml into the MIRA repo at the locked commit
-npm run lint:content  # content rules (layers, banned words, findings keys)
+npm run lint:content  # content rules (layers, findings keys)
 npm run check         # lint + build + headless browser test of every page, mode and theme
 ```
 
@@ -33,6 +33,7 @@ Build command `npm run build`, output directory `dist`, environment variable `NO
 | numbers the prose may print | `src/data/findings.yaml`, cited as `:f[27.validator]` |
 | numbers the draft may print | `src/data/numbers.yaml` holds pointers, never values. After editing it run `npm run numbers` and commit `numbers.generated.json` too. To move to newer results: `npm run numbers -- --bump latest`, read the list, then add `--write`. Restart `npm run dev` to see new values |
 | references | `src/data/refs.bib`, cited as `:cite[amari2016]` |
+| references for the draft | `src/data/refs-dev.bib`, cited as `:cite[key]` or `:cite[key1,key2]`. They print as [1], [2, 3] in order of first use, and the list at the end builds itself. Never type a number by hand |
 | figures | `src/figures/`, registered by name in `src/figures/registry.ts` |
 | colors, type | `src/styles/tokens.css`; layout in `base.css`, layers in `layers.css`, figure chrome in `figures.css` |
 | mode switch, shortcuts (1 2 3, M, T, L, D, ?), theme | `src/scripts/modes.ts` |
@@ -65,7 +66,7 @@ Edit its `modes` list in `src/lib/layers.mjs`. Nothing else changes.
 
 ## Writing rules the lint enforces
 
-American spelling; "RL" and "SFT", never "practice" or "imitation"; no "field"; never "RL vs fine-tuning". A `pending` layer must not cite a number from `findings.yaml` and must say what is registered (mention Phase 20, P-20-n or "registered"). Registered parameters (671 strings, 10,000 draws) are allowed there; results are not.
+British spellings give a warning. No words are banned. A `pending` layer must not cite a number from `findings.yaml` and must say what is registered (mention Phase 20, P-20-n or "registered"). Registered parameters (671 strings, 10,000 draws) are allowed there; results are not.
 
 ## Decisions made in this build
 
@@ -83,7 +84,6 @@ American spelling; "RL" and "SFT", never "practice" or "imitation"; no "field"; 
 - **Derivations, not statements.** Every central equation is reached by a short derivation (Gibbs for the tilt, natural gradient for both flows, the Fisher ruler, HodgeRank), taken from the main talk and checked against the Amari explainer.
 - **Mechanism page corrected** to Phase 19's actual method: Block E is adapter swapping (activation patching is the secondary check), and R(k) follows F1 exactly (L* = L80, directions fit on half the targets, tested on the other half).
 - `meaning-eli5` from the spec is `meaning` (it shows in Balanced, so it is not an ELI5 layer).
-- "Field" is banned everywhere.
 
 ## Verified
 

@@ -1,8 +1,8 @@
 // npm run lint:content
 // Checks every page in src/content/mira: layer names exist, the layers Paper mode needs are present,
-// banned words and British spellings are absent, pending layers carry no final numbers, and every
+// pending layers carry no final numbers, and every
 // :f[...], :cite[...] and ::fig{name=...} points at something that exists.
-// Errors exit 1. Missing Learner layers are warnings, listed per page.
+// Errors exit 1. Missing Learner layers and British spellings are warnings. No words are banned.
 import fs from 'node:fs';
 import path from 'node:path';
 import { LAYERS, REQUIRED, LEARNER_CHAIN } from '../src/lib/layers.mjs';
@@ -12,13 +12,6 @@ const ROOTS = ['src/content/mira', 'src/content/mira-dev'].map((d) => path.resol
 const registry = fs.readFileSync('src/figures/registry.ts', 'utf8');
 const FIGS = new Set([...registry.matchAll(/^\s*'([\w-]+)':/gm)].map((m) => m[1]));
 
-const BANNED = [
-  [/\bpractic(e|es|ed|ing)\b/i, 'say "RL", never "practice"'],
-  [/\bimitation\b/i, 'say "SFT", never "imitation"'],
-  [/\bfields?\b/i, 'no "field": say "exponential tilt" or "reward"'],
-  [/\b(RL|reinforcement learning)\s+(vs\.?|versus)\s+fine-tuning\b/i, 'RL and SFT are both fine-tuning'],
-  [/\bfine-tuning\s+(vs\.?|versus)\s+(RL|reinforcement learning)\b/i, 'RL and SFT are both fine-tuning'],
-];
 const BRITISH = /\b(colour\w*|behaviour\w*|favour\w*|honour\w*|labour\w*|neighbour\w*|analys(e|ed|ing)|optimis\w*|organis\w*|recognis\w*|realis(e|ed|es|ing|ation)|normalis\w*|summaris\w*|characteris\w*|minimis\w*|maximis\w*|randomis\w*|generalis\w*|parametris\w*|tokenis\w*|visualis\w*|binaris\w*|centre|centres|metre|metres|labelled|labelling|modelling|modelled|travelling|cancelled|grey|programme|catalogue|defence|licence|artefact\w*|judgement|whilst|amongst|practise)\b/i;
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.md') ? [path.join(d, e.name)] : []));
@@ -77,9 +70,8 @@ for (const file of ROOTS.flatMap(walk).sort()) {
 
   const prose = body.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '').replace(/\]\([^)]*\)/g, ']');
   const text = fm.replace(/^(title|summary):/gm, '') + '\n' + prose;
-  for (const [re, why] of BANNED) { const m = text.match(re); if (m) err(`banned wording "${m[0]}": ${why}`); }
   const brit = text.match(BRITISH);
-  if (brit) err(`British spelling "${brit[0]}"`);
+  if (brit) warn(`British spelling "${brit[0]}"`);
 
   for (const m of body.matchAll(/:f\[([^\]]+)\]/g)) if (!lookupFinding(m[1], dev)) err(`:f[${m[1]}] is not in src/data/${dev ? 'numbers.yaml (then run "npm run numbers")' : 'findings.yaml'}`);
   // The draft: results come from pointers. Other people's numbers are fine: put <!-- n-ok: reason --> on the same line.

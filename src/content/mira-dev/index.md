@@ -1,86 +1,83 @@
 ---
-title: "Where do new ideas come from?"
+title: "The Origins of New Chemical Synthesis in Language Models"
 part: Draft
 order: 1
-summary: "And how would anyone recognize a good one that nobody expected? We ask both questions of a language model that writes recipes for making materials, where a furnace has the last word."
+summary: "And how would anyone recognize a good one that nobody expected?"
 status: draft
 kind: overview
 ---
 
-## Two old questions {#two-questions}
+## Prediction is easy. Making is hard {#prediction-vs-making}
 
-In 1887 the philosopher Jacob Gould Schurman pointed at a hole in Darwin's theory. Survival of the fittest, he said, does not explain the *arrival* of the fittest ([history](https://ncse.ngo/whence-arrival-fittest)). Selection picks from what is already there. Something else has to put the winner on the table.
+AI models now predict new materials far faster than anyone can make them. Google DeepMind's GNoME model proposed 2.2 million new crystals and rated about 380,000 of them as the most stable.:cite[merchant2023gnome,deepmind2023gnome] <!-- n-ok: DeepMind's numbers -->
 
-A language model has the same hole. Ask it the same thing a thousand times and it writes many different answers. Training can teach it to favor the good ones. But an answer it never writes can't be favored. So where would a new one come from?
+Making them, however, is another story. A-Lab, an autonomous robot lab at Berkeley, ran for 17 days straight and was only able to make 36 of the 57 compounds it tried:cite[szymanski2023alab,szymanski2026correction]: roughly at a rate of two a day. <!-- n-ok: A-Lab's numbers -->
 
-Now suppose a new idea does arrive. Who notices? In one experiment, 142 experts scored 150 research proposals. The more novel a proposal was, the worse it tended to score :cite[boudreau2016]. Machine judges can fail the other way: in one test, the research ideas an AI judge called most novel tended to have *less* impact later :cite[jiang2026hindsight].
+Chemical Synthesis is now the major bottleneck.:cite[kononova2019] AI models have vastly sped up the prediction of new compounds, but can it also be used to augment the rate at which we find innovative new synthesis of said compounds?
 
-So a good new idea has two doors to get through. It has to **arrive**, and it has to be **recognized**. This paper watches both doors in a place where the answer can be checked.
+## What is a recipe? {#what-is-a-recipe}
 
-## Why recipes {#recipes}
+A recipe for a solid-state material usually consists of: which starting powders to mix and how hot to fire them. No general theory in chemical synthesis gives you a single correct answer -- the way Newton's equations tell you exactly where a ball will land. The very nature of chemical synthesis is also multi-answer: there is no "one" "correct" way to get the desired product. So chemists typically borrow a recipe that worked for something similar.:cite[he2023precursor] 
 
-To make a ceramic, you mix powders and heat them until they become something new. The recipe says which powders, how hot and how long. There is no general theory that tells you the right one, so chemists usually start from a recipe that worked for a similar compound :cite[he2023precursor].
+For instance, take $\mathrm{KNiPO_4}$ (potassium nickel phosphate), a compound studied for supercapacitors:cite[singh2023knipo4] and for its unusual magnetic properties.:cite[pages2022knipo4] Samsung's ASTRAL robot lab:cite[chen2024astral] manufactured it two ways: the conventional textbook recipe and also an unconventional, novel method from researchers. Both methods performed best at :f[knipo4.robot_temp] 
 
-That makes recipes a good place to study ideas.
+> Samsung's ASTRAL robot lab is an automated inorganic materials synthesis lab where researchers craft the synthesis and robots execute them
 
-- **A recipe can be new.** The same compound can be made from different powders.
-- **A recipe can be better.** Fire it, then measure how much of what comes out is the compound you wanted. We call that share its **purity**.
-- **The furnace hasn't read the papers.** It doesn't care which recipe is popular.
-
-A robot lab ran this test for us. It made 35 compounds two ways: from the powders the literature uses, and from powders picked by a calculation :cite[chen2024astral]. So for each compound we have an expected recipe, an unexpected one, and a furnace's verdict on both.
-
-| BaLiBO₃ | powders | purity |
+| | starting powders | $\mathrm{KNiPO_4}$ purity |
 |---|---|---|
-| expected | Li₂CO₃ + B₂O₃ + BaO | 32% |
-| unexpected | LiBO₂ + BaO | 77% |
+| The conventional textbook choice | $\mathrm{K_2CO_3}$ + $\mathrm{NH_4H_2PO_4}$ + $\mathrm{NiO}$ | :f[knipo4.textbook] |
+| The researchers' choice | $\mathrm{KPO_3}$ + $\mathrm{NiO}$ | :f[knipo4.robot] |
 
-The change looks small. Instead of adding lithium and boron separately, the robot started from LiBO₂, a powder where the two are already joined.
+The conventional textbook answer starts from 3 common powders (Potassium carbonate, Ammonium dihydrogen phosphate, Nickel oxide). The researchers from University of Michigan and Samsung, however, used methods based on thermodynamics and started with 2 powders by intentionally picking $\mathrm{KPO_3}$ which has potassium and phosphorus joined together. The robot carried it out, and the product came out almost 3x as pure.
 
-## The paper in one picture {#picture}
+The researcher's choice is far from obvious because in our dataset of 17,616 published recipes, $\mathrm{K_2CO_3}$ appears :f[corpus.k2co3] times and $\mathrm{KPO_3}$ does not appear at all. The researchers expected models trained on the literature to miss choices like this one.:cite[chen2024astral]
 
-We took a language model, Qwen3-8B, before any training of ours, and asked it for each compound's recipe 1,024 times. Did it ever write the robot's powders?
+> Our primary dataset for training is the Kononova Dataset:cite[kononova2019] from UC Berkeley provided by Materials Project API:cite[jain2013mp]
 
-::fig{name="pairs" caption="35 compounds, one dot each. Above the dashed line, the robot's powders gave the purer product. Blue dots: the model wrote the robot's powders at least once in 1,024 tries. Open red dots: it never did. Each purity is the best one that recipe reached in the robot lab."}
+Most open-source Language models have been trained on many volumes of chemistry and can write a whole synthesis in seconds. Could anyone of them have found the same solution as the researchers at ASTRAL Laboratory? To find out, we selected Qwen3-8B:cite[qwen3] as our choice of model.
 
-Look above the line, where the unexpected recipe won. It won clearly, by 10 points or more, for :f[d-pairs.clear] compounds. The model wrote :f[d-pairs.clear_written] of those recipes. The other :f[d-pairs.clear_unwritten] never arrived. They are good ideas, tested in a furnace, that the model did not have once in a thousand tries.
+We gave Qwen3-8B a total of :f[knipo4.tries] attempts to formulate this unique solution to $\mathrm{KNiPO_4}$, and curiously, Qwen3-8B does actually mention $\mathrm{KPO_3}$ exactly :f[knipo4.mentions] times in its thinking traces; however, it **never** once wrote $\mathrm{KPO_3}$ in its final answer as a starting powder. Why is this the case: where the unconventional choice comes up but never gets used?
 
-Now look below the line. For :f[d-pairs.worse] compounds the expected recipe was clearly better. **Unexpected is not the same as good.** That is why we need the furnace, and why copying the robot is not our goal.
+## The Big Question {#central-question}
 
-## What was missing {#missing}
+> Where do **_innovative_** syntheses come from? And if one did appear, how would anyone know it was indeed better?
 
-In all, :f[p22d.unseen] of the 35 robot recipes never arrived. We asked what each one lacked.
+To be able to understand how to bring about **innovativeness** in chemical synthesis, we must better define what are its components. 
 
-For :f[p23a.blocked], the answer was a single powder: one ingredient the model never suggested for that compound. It was KPO₃ seven times, LiPO₃ seven times, Li₂TiO₃ twice and KNbO₃ once.
+Psychologist Dean Simonton, who studies creativity, scores any idea on three things: novelty, utility, and surprise :cite[simonton2012]. We borrow this concept of innovation as guidance during evaluation. 
 
-The model had usually met that powder. In :f[p23a.elsewhere] cases it writes the missing ingredient in recipes for *other* compounds. It had the piece. It never brought it to this place.
+By **INNOVATIVE** in chemical synthesis, we mean three things at once:
 
-So we brought it. We offered the model powders taken from its own recipes for other compounds, and it wrote :f[d-offer.own] robot recipes.
+`INNOVATIVE = NEW x BETTER x SURPRISING`
 
-That does not mean it secretly knew the answer. It keeps almost any powder it is handed: :f[d-offer.keep_missing] of the time for the missing one, :f[d-offer.keep_other] for the rest. The offer did the work.
+| Criteria |  |
+|---|---|
+| **NEW** | nobody has published it for that compound, as far as we can find |
+| **BETTER** | in the lab, more of the product is the compound you wanted |
+| **SURPRISING** | the published recipes would not have pointed you to it |
 
-:::eli5
-A cook knows saffron. He uses it in rice. He has never put it in pancakes, so praising his best pancakes will never make saffron appear. Put the saffron next to the pancake pan, and sometimes he writes the recipe the expert would have written. But he would have used almost anything you put there.
-:::
 
-## The question we test {#question}
+**NEW** alone is noise. **BETTER** alone is just choosing well. **NEW** and **BETTER** without the **SURPRISE** is just the obvious next step.
 
-The big question is the one in the title. Here is the piece of it we can answer:
+The researchers' recipe for $\mathrm{KNiPO_4}$ qualifies for all three. Not only is it absent among our 17,616 conventional, published recipes, but it boosted the purity from :f[knipo4.textbook] to :f[knipo4.robot], and key powder, $\mathrm{KPO_3}$, also doesn't show up in those recipes even once.
 
-**When a better recipe needs a familiar ingredient in an unfamiliar place, what puts it on the page? And can anything short of a furnace tell that it is good?**
+The difficulty we had during this study in judging **innovativeness** is how to correctly check for **BETTER**? A computer can made to check for **NEW** and for **SURPRISING**, however, it cannot check for better: someone has to mix the powders and fire them. 
 
-**Arrival.** We compare five ways a new recipe might show up: rewarding the model's own answers (RL), training it on its own best answers (SFT), training it on the literature (SFT), letting it edit and recombine recipes, and handing it ingredients from elsewhere.
 
-**Recognition.** We built three judges that score a recipe without a furnace. Then we asked whether they prefer the recipe the furnace preferred.
+So asking whether a model can innovate is really asking two questions:
 
-The short version: training the model on its own answers brought in no new recipes that we could detect. Ingredients from elsewhere did. And none of our three judges could reliably tell which recipe was better.
+1. **Can it reach an innovation that people already found?** Here the lab has already spoken. ASTRAL made 35 compounds in both the conventional and researchers' new ways, and for :f[d-pairs.clear] of them the researchers' recipe came out clearly purer.
+2. **Can it come up with one of its own?** A model can write a recipe that nobody has published. But until a lab makes it, that recipe is a candidate, not an innovation.
 
-:::rigorous
-For a compound $x$, let $p_x(r)$ be the probability that the model writes a recipe with precursor set $r$. A set has **arrived** if it appears in $n = 1{,}024$ samples. If it never appears, $p_x(r)$ is below about $3/n \approx 0.3\%$ with 95% confidence, which is rare but not impossible. A judge $J$ **recognizes** the better recipe of a pair if $J(r_1) > J(r_2)$ whenever the measured purity of $r_1$ is higher. "New" here always means new to the model, never new to the world.
-:::
+This paper measures the first. The second requires a furnace.
 
-## What we are not claiming {#not-claiming}
+## Our Answer {#our-answer}
 
-- **Not that the robot's recipe is the right answer.** The robot data checks our claims. It was never a training target.
-- **Not that the lab settles everything.** This is one lab, 35 compounds, and one way of firing: 8 hours in air. A recipe that lost here might win with a longer firing.
-- **Not that our recovered recipes work better.** We recovered recipes the robot had already tested. Nobody fired them again.
-- **Not that this holds for every model.** We used one 8-billion-parameter model.
+For one model and one kind of chemistry:
+
+> New recipes came from changing what the model sees, not from rewarding what it already writes. And none of the automatic verifiers we built could reliably score which ones were **BETTER**.
+
+
+## References {#references}
+
+::bibliography

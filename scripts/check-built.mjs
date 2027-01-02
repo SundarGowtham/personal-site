@@ -27,5 +27,9 @@ for (const m of fs.readFileSync('dist/mira/dev/index.html', 'utf8').matchAll(/<s
   const want = numbers[unesc(m[1])]?.text;
   if (unesc(m[2]) !== want) { bad++; console.error(`check-built: ${m[1]} prints "${unesc(m[2])}" but should be "${want}"`); }
 }
+// Every [number] in the draft must land on an entry in its reference list.
+const dev = fs.readFileSync('dist/mira/dev/index.html', 'utf8');
+const cites = [...dev.matchAll(/<sup class="cite-n">.*?<\/sup>/g)].flatMap((m) => [...m[0].matchAll(/href="#(ref-[^"]+)"/g)].map((x) => x[1]));
+for (const id of new Set(cites)) if (!dev.includes(`<li id="${id}"`)) { bad++; console.error(`check-built: the draft cites ${id}, but its reference list does not show it. Is ::bibliography still at the end?`); }
 if (bad) process.exit(1);
-console.log(`check-built: every section has its text, and all ${shown} printed numbers match`);
+console.log(`check-built: every section has its text, and all ${shown} printed numbers match, and all ${cites.length} citations resolve`);

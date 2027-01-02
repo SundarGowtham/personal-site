@@ -9,7 +9,7 @@ const sections = await Promise.all(entries.map(async (e) => ({ e, id: e.id === '
 const [first, ...rest] = sections;
 const num = (i: number) => (rest[i].e.data.kind === 'reference' ? 'A' : String(i + 2));
 ---
-<Base title="MIRA draft · Where do new ideas come from?" description={first.e.data.summary} contents={true} noindex={true}>
+<Base title={`MIRA draft · ${first.e.data.title}`} description={first.e.data.summary} contents={true} noindex={true}>
   <div class="layout">
     <aside class="toc" id="toc">
       <nav aria-label="Contents">
@@ -22,7 +22,7 @@ const num = (i: number) => (rest[i].e.data.kind === 'reference' ? 'A' : String(i
     </aside>
     <article class="article">
       <section class="chapter" id="overview">
-        <header class="hero">
+        <header class="hero hero-draft">
           <p class="kicker">MIRA · draft in progress · the live paper is at <a href="/mira/">/mira/</a></p>
           <h1>{first.e.data.title}</h1>
           <p class="dek">{first.e.data.summary}</p>
